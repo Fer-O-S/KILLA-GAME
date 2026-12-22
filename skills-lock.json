@@ -1,0 +1,33 @@
+{
+  "skills": {
+    "create-game-assets": {
+      "commit": "2edd54a2af7234030770e862b155057df79988be",
+      "computedHash": "5cd1533c1c73bc90f133de95316046542e20ff29291cacb6e6641d00ad9cd933",
+      "skillPath": "skills/disciplines/create-game-assets/SKILL.md",
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github"
+    },
+    "game-feel": {
+      "commit": "2edd54a2af7234030770e862b155057df79988be",
+      "computedHash": "46e1d4adef01ae2b63aa69ca6faa41d1830da3088a04f6655eeb1bc29e6c7cb2",
+      "skillPath": "skills/disciplines/game-feel/SKILL.md",
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github"
+    },
+    "level-design": {
+      "commit": "2edd54a2af7234030770e862b155057df79988be",
+      "computedHash": "1b1b4eb134384bf6a4b11e5084e4376d17b4dc07d3315e285e3a4fdb219a0f66",
+      "skillPath": "skills/disciplines/level-design/SKILL.md",
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github"
+    },
+    "platformer": {
+      "commit": "2edd54a2af7234030770e862b155057df79988be",
+      "computedHash": "4d7e13c50dcb40767dbdc6962cb83be1073c0d7165de6bae99932f9ccdb968c5",
+      "skillPath": "skills/genres/platformer/SKILL.md",
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

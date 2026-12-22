@@ -1,0 +1,474 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://guiones/mapa.gd" id="1"]
+[ext_resource type="Script" path="res://guiones/obstaculo.gd" id="2"]
+[ext_resource type="Script" path="res://guiones/lucero.gd" id="3"]
+
+[node name="Mapa2" type="Node2D"]
+script = ExtResource("1")
+mundo = 1
+largo = 21068
+velocidad = 400
+acecho = 7.5
+zonas = PackedFloat32Array(0, 5388, 11748)
+escupidas = PackedFloat32Array()
+
+[node name="Obstaculos" type="Node2D" parent="."]
+
+[node name="Vasija1" type="Node2D" parent="Obstaculos"]
+position = Vector2(880, 0)
+script = ExtResource("2")
+tipo = "vasija"
+ancho = 46
+base = 0
+alto = 50
+
+[node name="Tejido1" type="Node2D" parent="Obstaculos"]
+position = Vector2(1328, 0)
+script = ExtResource("2")
+tipo = "tejido"
+ancho = 70
+base = 60
+alto = 170
+
+[node name="Torito1" type="Node2D" parent="Obstaculos"]
+position = Vector2(2136, 0)
+script = ExtResource("2")
+tipo = "torito"
+ancho = 62
+base = 0
+alto = 44
+
+[node name="Techo1" type="Node2D" parent="Obstaculos"]
+position = Vector2(3092, 0)
+script = ExtResource("2")
+tipo = "techo"
+ancho = 460
+base = 0
+alto = 104
+
+[node name="Vasija2" type="Node2D" parent="Obstaculos"]
+position = Vector2(3392, 0)
+script = ExtResource("2")
+tipo = "vasija"
+ancho = 46
+base = 0
+alto = 50
+
+[node name="Techo2" type="Node2D" parent="Obstaculos"]
+position = Vector2(3692, 0)
+script = ExtResource("2")
+tipo = "techo"
+ancho = 400
+base = 0
+alto = 150
+
+[node name="Mata1" type="Node2D" parent="Obstaculos"]
+position = Vector2(3872, 0)
+script = ExtResource("2")
+tipo = "mata"
+ancho = 50
+base = 0
+alto = 34
+
+[node name="Techo3" type="Node2D" parent="Obstaculos"]
+position = Vector2(4232, 0)
+script = ExtResource("2")
+tipo = "techo"
+ancho = 480
+base = 0
+alto = 100
+
+[node name="Vasija3" type="Node2D" parent="Obstaculos"]
+position = Vector2(4332, 0)
+script = ExtResource("2")
+tipo = "vasija"
+ancho = 46
+base = 0
+alto = 50
+
+[node name="Mata2" type="Node2D" parent="Obstaculos"]
+position = Vector2(4980, 0)
+script = ExtResource("2")
+tipo = "mata"
+ancho = 50
+base = 0
+alto = 34
+
+[node name="Toldo1" type="Node2D" parent="Obstaculos"]
+position = Vector2(5388, 0)
+script = ExtResource("2")
+tipo = "toldo"
+ancho = 168
+base = 0
+alto = 72
+
+[node name="Mata3" type="Node2D" parent="Obstaculos"]
+position = Vector2(5636, 0)
+script = ExtResource("2")
+tipo = "mata"
+ancho = 50
+base = 0
+alto = 34
+
+[node name="Toldo2" type="Node2D" parent="Obstaculos"]
+position = Vector2(5728, 0)
+script = ExtResource("2")
+tipo = "toldo"
+ancho = 168
+base = 0
+alto = 72
+
+[node name="Toldo3" type="Node2D" parent="Obstaculos"]
+position = Vector2(6068, 0)
+script = ExtResource("2")
+tipo = "toldo"
+ancho = 168
+base = 0
+alto = 72
+
+[node name="Vasija4" type="Node2D" parent="Obstaculos"]
+position = Vector2(6088, 0)
+script = ExtResource("2")
+tipo = "vasija"
+ancho = 46
+base = 0
+alto = 50
+
+[node name="Techo4" type="Node2D" parent="Obstaculos"]
+position = Vector2(6408, 0)
+script = ExtResource("2")
+tipo = "techo"
+ancho = 520
+base = 0
+alto = 190
+
+[node name="Mata4" type="Node2D" parent="Obstaculos"]
+position = Vector2(6588, 0)
+script = ExtResource("2")
+tipo = "mata"
+ancho = 50
+base = 0
+alto = 34
+
+[node name="Torito2" type="Node2D" parent="Obstaculos"]
+position = Vector2(7956, 0)
+script = ExtResource("2")
+tipo = "torito"
+ancho = 62
+base = 0
+alto = 44
+
+[node name="Torito3" type="Node2D" parent="Obstaculos"]
+position = Vector2(8416, 0)
+script = ExtResource("2")
+tipo = "torito"
+ancho = 62
+base = 0
+alto = 44
+
+[node name="Tejido2" type="Node2D" parent="Obstaculos"]
+position = Vector2(8764, 0)
+script = ExtResource("2")
+tipo = "tejido"
+ancho = 70
+base = 60
+alto = 170
+
+[node name="Vasija5" type="Node2D" parent="Obstaculos"]
+position = Vector2(9164, 0)
+script = ExtResource("2")
+tipo = "vasija"
+ancho = 46
+base = 0
+alto = 50
+
+[node name="Tejido3" type="Node2D" parent="Obstaculos"]
+position = Vector2(9564, 0)
+script = ExtResource("2")
+tipo = "tejido"
+ancho = 70
+base = 60
+alto = 170
+
+[node name="Bloque1" type="Node2D" parent="Obstaculos"]
+position = Vector2(9972, 0)
+script = ExtResource("2")
+tipo = "bloque"
+ancho = 800
+base = 0
+alto = 58
+
+[node name="Vasija6" type="Node2D" parent="Obstaculos"]
+position = Vector2(10392, 0)
+script = ExtResource("2")
+tipo = "vasija"
+ancho = 46
+base = 58
+alto = 50
+
+[node name="Bloque2" type="Node2D" parent="Obstaculos"]
+position = Vector2(11748, 0)
+script = ExtResource("2")
+tipo = "bloque"
+ancho = 1064
+base = 0
+alto = 58
+
+[node name="Bloque3" type="Node2D" parent="Obstaculos"]
+position = Vector2(12036, 0)
+script = ExtResource("2")
+tipo = "bloque"
+ancho = 632
+base = 58
+alto = 58
+
+[node name="Tejido4" type="Node2D" parent="Obstaculos"]
+position = Vector2(13180, 0)
+script = ExtResource("2")
+tipo = "tejido"
+ancho = 70
+base = 60
+alto = 170
+
+[node name="Techo5" type="Node2D" parent="Obstaculos"]
+position = Vector2(13628, 0)
+script = ExtResource("2")
+tipo = "techo"
+ancho = 460
+base = 0
+alto = 104
+
+[node name="Vasija7" type="Node2D" parent="Obstaculos"]
+position = Vector2(13928, 0)
+script = ExtResource("2")
+tipo = "vasija"
+ancho = 46
+base = 0
+alto = 50
+
+[node name="Techo6" type="Node2D" parent="Obstaculos"]
+position = Vector2(14228, 0)
+script = ExtResource("2")
+tipo = "techo"
+ancho = 400
+base = 0
+alto = 150
+
+[node name="Mata5" type="Node2D" parent="Obstaculos"]
+position = Vector2(14408, 0)
+script = ExtResource("2")
+tipo = "mata"
+ancho = 50
+base = 0
+alto = 34
+
+[node name="Techo7" type="Node2D" parent="Obstaculos"]
+position = Vector2(14768, 0)
+script = ExtResource("2")
+tipo = "techo"
+ancho = 480
+base = 0
+alto = 100
+
+[node name="Vasija8" type="Node2D" parent="Obstaculos"]
+position = Vector2(14868, 0)
+script = ExtResource("2")
+tipo = "vasija"
+ancho = 46
+base = 0
+alto = 50
+
+[node name="Torito4" type="Node2D" parent="Obstaculos"]
+position = Vector2(15876, 0)
+script = ExtResource("2")
+tipo = "torito"
+ancho = 62
+base = 0
+alto = 44
+
+[node name="Torito5" type="Node2D" parent="Obstaculos"]
+position = Vector2(16336, 0)
+script = ExtResource("2")
+tipo = "torito"
+ancho = 62
+base = 0
+alto = 44
+
+[node name="Toldo4" type="Node2D" parent="Obstaculos"]
+position = Vector2(16924, 0)
+script = ExtResource("2")
+tipo = "toldo"
+ancho = 168
+base = 0
+alto = 72
+
+[node name="Mata6" type="Node2D" parent="Obstaculos"]
+position = Vector2(17172, 0)
+script = ExtResource("2")
+tipo = "mata"
+ancho = 50
+base = 0
+alto = 34
+
+[node name="Toldo5" type="Node2D" parent="Obstaculos"]
+position = Vector2(17264, 0)
+script = ExtResource("2")
+tipo = "toldo"
+ancho = 168
+base = 0
+alto = 72
+
+[node name="Toldo6" type="Node2D" parent="Obstaculos"]
+position = Vector2(17604, 0)
+script = ExtResource("2")
+tipo = "toldo"
+ancho = 168
+base = 0
+alto = 72
+
+[node name="Vasija9" type="Node2D" parent="Obstaculos"]
+position = Vector2(17624, 0)
+script = ExtResource("2")
+tipo = "vasija"
+ancho = 46
+base = 0
+alto = 50
+
+[node name="Techo8" type="Node2D" parent="Obstaculos"]
+position = Vector2(17944, 0)
+script = ExtResource("2")
+tipo = "techo"
+ancho = 520
+base = 0
+alto = 190
+
+[node name="Mata7" type="Node2D" parent="Obstaculos"]
+position = Vector2(18124, 0)
+script = ExtResource("2")
+tipo = "mata"
+ancho = 50
+base = 0
+alto = 34
+
+[node name="Monolito1" type="Node2D" parent="Obstaculos"]
+position = Vector2(18892, 0)
+script = ExtResource("2")
+tipo = "monolito"
+ancho = 42
+base = 0
+alto = 92
+
+[node name="Mata8" type="Node2D" parent="Obstaculos"]
+position = Vector2(19420, 0)
+script = ExtResource("2")
+tipo = "mata"
+ancho = 50
+base = 0
+alto = 34
+
+[node name="Vasija10" type="Node2D" parent="Obstaculos"]
+position = Vector2(19800, 0)
+script = ExtResource("2")
+tipo = "vasija"
+ancho = 46
+base = 0
+alto = 50
+
+[node name="Mata9" type="Node2D" parent="Obstaculos"]
+position = Vector2(20180, 0)
+script = ExtResource("2")
+tipo = "mata"
+ancho = 50
+base = 0
+alto = 34
+
+[node name="Luceros" type="Node2D" parent="."]
+
+[node name="Lucero1" type="Node2D" parent="Luceros"]
+position = Vector2(1368, -22)
+script = ExtResource("3")
+
+[node name="Lucero2" type="Node2D" parent="Luceros"]
+position = Vector2(2652, -42)
+script = ExtResource("3")
+
+[node name="Lucero3" type="Node2D" parent="Luceros"]
+position = Vector2(2828, -42)
+script = ExtResource("3")
+
+[node name="Lucero4" type="Node2D" parent="Luceros"]
+position = Vector2(3004, -42)
+script = ExtResource("3")
+
+[node name="Lucero5" type="Node2D" parent="Luceros"]
+position = Vector2(3252, -146)
+script = ExtResource("3")
+
+[node name="Lucero6" type="Node2D" parent="Luceros"]
+position = Vector2(3852, -192)
+script = ExtResource("3")
+
+[node name="Lucero7" type="Node2D" parent="Luceros"]
+position = Vector2(4392, -142)
+script = ExtResource("3")
+
+[node name="Lucero8" type="Node2D" parent="Luceros"]
+position = Vector2(5628, -262)
+script = ExtResource("3")
+
+[node name="Lucero9" type="Node2D" parent="Luceros"]
+position = Vector2(6308, -262)
+script = ExtResource("3")
+
+[node name="Lucero10" type="Node2D" parent="Luceros"]
+position = Vector2(6708, -232)
+script = ExtResource("3")
+
+[node name="Lucero11" type="Node2D" parent="Luceros"]
+position = Vector2(11220, -42)
+script = ExtResource("3")
+
+[node name="Lucero12" type="Node2D" parent="Luceros"]
+position = Vector2(11396, -42)
+script = ExtResource("3")
+
+[node name="Lucero13" type="Node2D" parent="Luceros"]
+position = Vector2(11572, -42)
+script = ExtResource("3")
+
+[node name="Lucero14" type="Node2D" parent="Luceros"]
+position = Vector2(11748, -42)
+script = ExtResource("3")
+
+[node name="Lucero15" type="Node2D" parent="Luceros"]
+position = Vector2(12236, -158)
+script = ExtResource("3")
+
+[node name="Lucero16" type="Node2D" parent="Luceros"]
+position = Vector2(13220, -22)
+script = ExtResource("3")
+
+[node name="Lucero17" type="Node2D" parent="Luceros"]
+position = Vector2(13908, -146)
+script = ExtResource("3")
+
+[node name="Lucero18" type="Node2D" parent="Luceros"]
+position = Vector2(14508, -192)
+script = ExtResource("3")
+
+[node name="Lucero19" type="Node2D" parent="Luceros"]
+position = Vector2(15048, -142)
+script = ExtResource("3")
+
+[node name="Lucero20" type="Node2D" parent="Luceros"]
+position = Vector2(17504, -262)
+script = ExtResource("3")
+
+[node name="Lucero21" type="Node2D" parent="Luceros"]
+position = Vector2(18124, -232)
+script = ExtResource("3")
+
+[node name="Lucero22" type="Node2D" parent="Luceros"]
+position = Vector2(18912, -170)
+script = ExtResource("3")
