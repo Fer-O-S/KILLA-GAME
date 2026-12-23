@@ -51,11 +51,11 @@ void fragment() {
 		float base = 0.18 + pliegue * 0.42;
 		float rayo = texture(ruido, vec2(x * 3.0 + TIME * 0.012, 0.6 + UV.y * 0.12)).r;
 		float a = smoothstep(base + 0.03, base - 0.02, UV.y) * smoothstep(base - 0.40, base, UV.y);
-		vec3 tono = mix(vec3(0.75, 0.25, 0.85), vec3(0.20, 0.95, 0.62), smoothstep(base - 0.28, base, UV.y));
-		c += tono * a * (0.25 + rayo) * aurora * 0.75;
+		vec3 tono = mix(vec3(0.66, 0.33, 0.97), vec3(0.0, 0.94, 1.0), smoothstep(base - 0.28, base, UV.y));
+		c += tono * a * (0.28 + rayo) * aurora * 0.85;
 	}
 
-	c += vec3(1.0, 0.72, 0.36) * alba * 0.75 * exp(-3.2 * length((p - vec2(1.25, 0.78)) * vec2(0.7, 1.5)));
+	c += vec3(1.0, 0.24, 0.48) * alba * 0.72 * exp(-3.0 * length((p - vec2(1.25, 0.78)) * vec2(0.7, 1.5)));
 
 	vec2 q = (p - vec2(luna.x * 1.7778, luna.y)) / radio;
 	float d = length(q);

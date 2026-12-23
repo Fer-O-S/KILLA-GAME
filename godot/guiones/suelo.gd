@@ -66,7 +66,8 @@ func _draw() -> void:
 					q.append(Vector2(x + w * k / 8.0, 10.0 + sin(k / 8.0 * PI) * w * 0.16))
 				draw_colored_polygon(q, borde.lerp(piedra, 0.18))
 				x += w
-	draw_line(Vector2(desde, 0), Vector2(hasta, 0), Color(borde, 0.85), 2.5, true)
+	draw_line(Vector2(desde, 0), Vector2(hasta, 0), Color(borde, 0.95), 3.5, true)
+	draw_line(Vector2(desde, 3.0), Vector2(hasta, 3.0), Color(borde, 0.28), 6.0, true)
 	for lado in [[corte_izq, desde, 1.0], [corte_der, hasta, -1.0]]:
 		if lado[0]:
 			_canto(lado[1], lado[2], azar, oscuro, piedra, borde)

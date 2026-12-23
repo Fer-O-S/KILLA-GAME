@@ -64,7 +64,7 @@ func _sierra(factor: float, tono: Color, niebla: Color, piso: float, sube: float
 	_capas.append(capa)
 	add_child(capa)
 	capa.set_meta("altura", func(x: float) -> float: return _altura(x, piso, sube, picos, suave))
-	var filo := tono.lerp(Juego.color("borde"), 0.42 if not suave else 0.30)
+	var filo := tono.lerp(Juego.color("borde"), 0.72 if not suave else 0.55)
 	var v := PackedVector2Array()
 	var c := PackedColorArray()
 	var idx := PackedInt32Array()

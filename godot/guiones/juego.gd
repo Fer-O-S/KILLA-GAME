@@ -1,50 +1,50 @@
 class_name Juego
 extends RefCounted
-## Datos compartidos: qué nivel se juega, cómo se ve cada mundo y el progreso guardado.
+## Datos compartidos: qué nivel se juega, cómo se ve cada mundo (Cyberpunk Neón) y el progreso guardado.
 
 const ARCHIVO := "user://killa.cfg"
 
-## cielo: de arriba al horizonte. borde: luz de luna sobre los filos. hitos: una gran silueta por tercio del nivel.
+## cielo: de arriba al horizonte. borde: filo neón sobre siluetas. hitos: una gran silueta por tercio del nivel.
 const MUNDOS: Array[Dictionary] = [
 	{
 		"nombre": "Los andenes", "frase": "Pompón duerme con la luna en la panza. Killa ya le quitó un pedazo.",
-		"cielo": ["070b26", "16245c", "3a5a9c", "8fb6d8"], "niebla": "7fa6cf", "oscuro": "0c1230", "borde": "cfe4ff", "luz": "dfeaff",
-		"piedra": "7f92c8", "hoja": "6fb0a8", "tinte": "a9b6ea", "suelo": "pasto", "clima": "luciernagas",
+		"cielo": ["060814", "0e1635", "172b5c", "00a8c8"], "niebla": "123a64", "oscuro": "070812", "borde": "00f0ff", "luz": "8af7ff",
+		"piedra": "36588c", "hoja": "1de8c2", "tinte": "7cc8ff", "suelo": "pasto", "clima": "luciernagas",
 		"hitos": ["andenes", "huaca", "portada"], "medio": ["arbol_0", "casa_0", "muralla_0", "arbol_1"], "cerca": ["arbol_1", "agave_0", "muralla_1", "casa_1", "agave_1"],
 		"frente": ["agave", "helecho", "arbol"], "luna": Vector2(0.74, 0.25), "radio": 0.135,
 	},
 	{
 		"nombre": "Mercado dormido", "frase": "Todos sueñan. Que no los despierte el derrumbe.",
-		"cielo": ["150725", "47155a", "a8346f", "ff9a62"], "niebla": "d9647c", "oscuro": "1d0a2b", "borde": "ffd2a8", "luz": "ffe6cf",
-		"piedra": "b87a9e", "hoja": "8a8f8a", "tinte": "d3aed0", "suelo": "losa", "clima": "pavesas",
+		"cielo": ["090516", "210d3d", "6b1866", "ff2a78"], "niebla": "7e1f6e", "oscuro": "0b0616", "borde": "ff62b0", "luz": "ffa6d4",
+		"piedra": "6a3a82", "hoja": "28d6b8", "tinte": "d98cf5", "suelo": "losa", "clima": "pavesas",
 		"hitos": ["pueblo", "cupula", "huaca"], "medio": ["casa_0", "farol_0", "casa_1", "puesto_0"], "cerca": ["casa_1", "farol_0", "puesto_0", "vasijas_0", "estandarte_0", "farol_0"],
 		"frente": ["estandarte", "columna", "agave"], "luna": Vector2(0.70, 0.23), "radio": 0.12,
 	},
 	{
 		"nombre": "Puente de niebla", "frase": "Abajo no hay suelo. Solo un río que nadie ha visto.",
-		"cielo": ["03141a", "08383f", "1f7a72", "a5e3bd"], "niebla": "7fd0b4", "oscuro": "04191d", "borde": "d6ffe2", "luz": "e2ffee",
-		"piedra": "6fae9f", "hoja": "7fd08a", "tinte": "9fd0c0", "suelo": "pasto", "clima": "luciernagas",
+		"cielo": ["040c14", "07222c", "0e4d54", "00e6b8"], "niebla": "12686c", "oscuro": "040a10", "borde": "00f5b8", "luz": "9dffe6",
+		"piedra": "2c6876", "hoja": "2ef5b8", "tinte": "78f2dc", "suelo": "pasto", "clima": "luciernagas",
 		"hitos": ["penon", "puenteviejo", "cascada"], "medio": ["helecho_0", "arbol_0", "columna_0", "arbol_1"], "cerca": ["helecho_1", "columna_1", "arbol_0", "helecho_0", "arbol_1"],
 		"frente": ["helecho", "arbol", "columna"], "luna": Vector2(0.66, 0.26), "radio": 0.15,
 	},
 	{
 		"nombre": "Nevado", "frase": "Donde la noche tiene colores y Pompón rueda cuesta abajo.",
-		"cielo": ["040825", "101f5e", "3f63bd", "c3def8"], "niebla": "a9c8f2", "oscuro": "0c1440", "borde": "ffffff", "luz": "eef5ff",
-		"piedra": "9db4ee", "hoja": "9fc0ea", "tinte": "b4c6f6", "suelo": "nieve", "clima": "nieve", "aurora": 1.0,
+		"cielo": ["050819", "0f1b47", "25438e", "7cc6ff"], "niebla": "345cb8", "oscuro": "060918", "borde": "7ceeff", "luz": "d8f4ff",
+		"piedra": "547cd6", "hoja": "6ce8ff", "tinte": "9cc8ff", "suelo": "nieve", "clima": "nieve", "aurora": 1.0,
 		"hitos": ["glaciar", "arcohielo", "huaca"], "medio": ["hielo_0", "apacheta_0", "hielo_1", "columna_0"], "cerca": ["hielo_1", "apacheta_1", "estandarte_0", "hielo_0"],
 		"frente": ["hielo", "estandarte", "hielo"], "luna": Vector2(0.76, 0.22), "radio": 0.105,
 	},
 	{
 		"nombre": "El alba", "frase": "Hay que devolver la luna antes de que salga el sol.",
-		"cielo": ["1a0f45", "6a2a86", "f0647a", "ffd58a"], "niebla": "ff9f80", "oscuro": "260d3a", "borde": "ffe9b0", "luz": "fff2d6",
-		"piedra": "c78aa8", "hoja": "b58a8a", "tinte": "e6bcc8", "suelo": "losa", "clima": "petalos", "alba": 1.0, "estrellas": 0.45,
+		"cielo": ["08061a", "261052", "8f1b68", "ff6e48"], "niebla": "88286e", "oscuro": "090716", "borde": "ffd166", "luz": "ffe8a3",
+		"piedra": "74428c", "hoja": "4ad8c8", "tinte": "f2a6d4", "suelo": "losa", "clima": "petalos", "alba": 1.0, "estrellas": 0.65,
 		"hitos": ["pueblo", "inti", "portada"], "medio": ["casa_1", "farol_0", "estandarte_0", "columna_1"], "cerca": ["farol_0", "estandarte_0", "casa_0", "puesto_0", "columna_0", "farol_0"],
 		"frente": ["estandarte", "agave", "columna"], "luna": Vector2(0.56, 0.21), "radio": 0.115,
 	},
 ]
-const BRASA := Color("ff4a1f")      ## todo lo que daña
-const LUNA := Color("eaf4ff")       ## lo que se recoge
-const IMPULSO := Color("35e6d2")    ## lo que impulsa
+const BRASA := TemaUI.DANGER        ## todo lo que daña (#FF2A5F)
+const LUNA := TemaUI.PRIMARY        ## energía y coleccionables (#00F0FF)
+const IMPULSO := TemaUI.BOOST       ## plataformas de impulso (#00F5B8)
 
 static var nivel := 0
 static var abierto := 0                            ## último mundo desbloqueado
@@ -146,31 +146,7 @@ static func cielo() -> ColorRect:
 
 
 static func tema() -> Theme:
-	var letra := SystemFont.new()
-	letra.font_names = ["Bahnschrift", "Avenir Next", "Roboto", "Noto Sans"]
-	letra.font_weight = 500
-	var t := Theme.new()
-	t.default_font = letra
-	t.default_font_size = 34
-	for estado in ["normal", "hover", "pressed", "focus", "disabled"]:
-		var c := StyleBoxFlat.new()
-		c.set_corner_radius_all(40)
-		c.content_margin_left = 44
-		c.content_margin_right = 44
-		c.content_margin_top = 14
-		c.content_margin_bottom = 14
-		c.bg_color = {"normal": Color(1, 1, 1, 0.08), "hover": Color(1, 1, 1, 0.2), "pressed": Color(1, 1, 1, 0.32), "focus": Color(0, 0, 0, 0), "disabled": Color(1, 1, 1, 0.03)}[estado]
-		c.set_border_width_all(3 if estado == "focus" else 2)
-		c.border_color = Color(LUNA, 1.0 if estado == "focus" else 0.35)
-		if estado == "focus":
-			c.set_expand_margin_all(5)
-			c.set_corner_radius_all(45)
-		t.set_stylebox(estado, "Button", c)
-	t.set_color("font_color", "Button", LUNA)
-	t.set_color("font_focus_color", "Button", Color.WHITE)
-	t.set_color("font_hover_color", "Button", Color.WHITE)
-	t.set_color("font_color", "Label", LUNA)
-	return t
+	return TemaUI.crear_tema()
 
 
 ## Abre (o cierra) el círculo de luz; al terminar de cerrar ejecuta "luego".
@@ -188,7 +164,7 @@ static func telon(nodo: Node, abre: bool, luego := Callable()) -> void:
 	capa.add_child(r)
 	nodo.add_child(capa)
 	var c := capa.create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
-	c.tween_property(m, "shader_parameter/abierto", 1.0 if abre else 0.0, 0.55)
+	c.tween_property(m, "shader_parameter/abierto", 1.0 if abre else 0.0, 0.45)
 	c.tween_callback(capa.queue_free if abre else luego)
 
 

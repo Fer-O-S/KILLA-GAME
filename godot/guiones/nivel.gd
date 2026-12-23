@@ -54,6 +54,7 @@ var tablero: Tablero
 var panel: Panel
 var _cielo: ColorRect
 var _marco: ColorRect
+var _destello: ColorRect
 var _rotulo: TextureRect
 var _tono := CanvasModulate.new()
 var _clima := CPUParticles2D.new()
@@ -208,39 +209,39 @@ func _armar_personajes() -> void:
 	var borde := Juego.color("borde")
 	_sombra_pompon = _sombra()
 	_sombra_killa = _sombra()
-	_aura = Juego.halo(Color("8fb4ff"), 250.0, 0.30)
+	_aura = Juego.halo(TemaUI.SECONDARY, 260.0, 0.34)
 	add_child(_aura)
 	pompon = Figura.new("pompon", PIE_POMPON, 1.6)
-	pompon.material.set_shader_parameter("tinte", tinte.lerp(Color("5a4a90"), 0.62))
-	pompon.material.set_shader_parameter("borde", borde)
+	pompon.material.set_shader_parameter("tinte", tinte.lerp(Color("453678"), 0.58))
+	pompon.material.set_shader_parameter("borde", TemaUI.DANGER.lerp(borde, 0.35))
 	add_child(pompon)
-	_panza = Juego.halo(Juego.LUNA, 105.0, 0.55)
+	_panza = Juego.halo(TemaUI.PRIMARY, 110.0, 0.52)
 	add_child(_panza)
-	_ojo = Juego.halo(Juego.BRASA, 26.0, 1.0)
+	_ojo = Juego.halo(TemaUI.DANGER, 30.0, 1.0)
 	add_child(_ojo)
 	_ojos = load("res://arte/ojos.json").data
-	_baba = Juego.halo(Color.WHITE, 44.0, 1.0)
-	_baba.self_modulate = Juego.BRASA
+	_baba = Juego.halo(Color.WHITE, 46.0, 1.0)
+	_baba.self_modulate = TemaUI.DANGER
 	_baba.add_child(_bolita())
 	add_child(_baba)
 
-	_luz_killa = Juego.halo(Juego.LUNA, 150.0, 0.5)
+	_luz_killa = Juego.halo(TemaUI.PRIMARY, 165.0, 0.52)
 	add_child(_luz_killa)
 	_estela = Line2D.new()
-	_estela.width = 46.0
+	_estela.width = 48.0
 	_estela.material = Juego.suma()
 	var ancho := Curve.new()
 	ancho.add_point(Vector2(0, 0.0))
 	ancho.add_point(Vector2(1, 1.0))
 	_estela.width_curve = ancho
 	var g := Gradient.new()
-	g.colors = [Color(0.6, 0.8, 1.0, 0.0), Color(0.8, 0.92, 1.0, 0.5)]
+	g.colors = [Color(TemaUI.PRIMARY, 0.0), Color(TemaUI.PRIMARY_SOFT, 0.58)]
 	_estela.gradient = g
 	add_child(_estela)
-	for q in [[9.0, Color("d8343c"), 40.0], [7.0, Color("f0c654"), -70.0]]:
+	for q in [[9.0, TemaUI.DANGER, 40.0], [7.0, TemaUI.PRIMARY, -70.0]]:
 		var l := Line2D.new()
 		l.width = q[0]
-		l.default_color = Color(q[1]) * tinte.lerp(Color.WHITE, 0.55)
+		l.default_color = Color(q[1])
 		l.joint_mode = Line2D.LINE_JOINT_ROUND
 		l.end_cap_mode = Line2D.LINE_CAP_ROUND
 		l.antialiased = true
@@ -252,8 +253,8 @@ func _armar_personajes() -> void:
 		add_child(l)
 		_cintas.append([l, PackedVector2Array(), 9.0, q[2]])
 	killa = Figura.new("killa", Vector2(115, 165), 2.0)
-	killa.material.set_shader_parameter("tinte", tinte.lerp(Color.WHITE, 0.62))
-	killa.material.set_shader_parameter("borde", Color.WHITE)
+	killa.material.set_shader_parameter("tinte", tinte.lerp(Color.WHITE, 0.65))
+	killa.material.set_shader_parameter("borde", TemaUI.PRIMARY)
 	add_child(killa)
 	globo.draw.connect(_pintar_globo)
 	globo.z_index = 25
@@ -271,9 +272,9 @@ func _sombra() -> Sprite2D:
 func _bolita() -> Node2D:
 	var b := Node2D.new()
 	b.draw.connect(func() -> void:
-		b.draw_circle(Vector2.ZERO, 34.0, Color("7a1020"))
-		b.draw_circle(Vector2(4, -6), 24.0, Color("ff7a34"))
-		b.draw_circle(Vector2(9, -12), 9.0, Color("fff0c0")))
+		b.draw_circle(Vector2.ZERO, 34.0, Color("5a0a24"))
+		b.draw_circle(Vector2(4, -6), 24.0, TemaUI.DANGER)
+		b.draw_circle(Vector2(9, -12), 9.0, Color("ffd6e4")))
 	b.material = CanvasItemMaterial.new()
 	return b
 
@@ -282,9 +283,11 @@ func _pintar_globo() -> void:
 	var q := PackedVector2Array()
 	for k in 28:
 		q.append(Vector2.from_angle(k / 28.0 * TAU) * Vector2(56, 25))
-	globo.draw_colored_polygon([Vector2(16, 18), Vector2(48, 44), Vector2(36, 14)], Juego.LUNA)
-	globo.draw_colored_polygon(q, Juego.LUNA)
-	globo.draw_string(letra, Vector2(-50, 10), "#@!%&", HORIZONTAL_ALIGNMENT_CENTER, 100, 30, Color("c2182c"))
+	globo.draw_colored_polygon([Vector2(16, 18), Vector2(48, 44), Vector2(36, 14)], TemaUI.BG)
+	globo.draw_colored_polygon(q, TemaUI.BG)
+	q.append(q[0])
+	globo.draw_polyline(q, TemaUI.PRIMARY, 3.0, true)
+	globo.draw_string(letra, Vector2(-50, 10), "#@!%&", HORIZONTAL_ALIGNMENT_CENTER, 100, 30, TemaUI.DANGER)
 
 
 func _armar_interfaz() -> void:
@@ -297,8 +300,13 @@ func _armar_interfaz() -> void:
 	_marco.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_marco.material = ShaderMaterial.new()
 	_marco.material.shader = preload("res://sombras/marco.gdshader")
-	_marco.material.set_shader_parameter("tono", Juego.color("oscuro").darkened(0.6))
+	_marco.material.set_shader_parameter("tono", TemaUI.BG_DEEP)
 	medio.add_child(_marco)
+	_destello = ColorRect.new()
+	_destello.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_destello.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_destello.color = Color(TemaUI.DANGER, 0.0)
+	medio.add_child(_destello)
 	add_child(medio)
 	_interfaz.layer = 10
 	_interfaz.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -328,7 +336,7 @@ func _armar_interfaz() -> void:
 	panel.theme = tema
 	panel.set_anchors_preset(Control.PRESET_FULL_RECT)
 	var velo := StyleBoxFlat.new()
-	velo.bg_color = Color(Juego.color("oscuro").darkened(0.5), 0.72)
+	velo.bg_color = Color(0.03, 0.035, 0.07, 0.74)
 	panel.add_theme_stylebox_override("panel", velo)
 	panel.hide()
 	_interfaz.add_child(panel)
@@ -695,18 +703,22 @@ func _efecto(ev: String) -> void:
 		"golpe", "salpica":
 			_temblor = 0.75
 			_pausa_golpe = 0.07
-			estallar(pies + Vector2(10, -50), [Color.WHITE, Color("ffc648"), Juego.BRASA], 16, 320.0)
+			_flash(TemaUI.DANGER, 0.28)
+			estallar(pies + Vector2(10, -50), [Color.WHITE, TemaUI.PRIMARY, TemaUI.DANGER], 18, 340.0)
 			sonar("golpe")
 		"caida":
 			_temblor = 0.8
+			_flash(TemaUI.DANGER, 0.30)
 			polvo(pies, 14)
 			sonar("caida")
 		"enreda":
-			estallar(pies + Vector2(0, -20), [Color("7fd6a0"), Juego.color("hoja"), Color("2f6a55")], 14, 220.0)
+			estallar(pies + Vector2(0, -20), [TemaUI.BOOST, Juego.color("hoja"), Color("0c2a30")], 14, 220.0)
 			sonar("hojas")
 		"tambor", "toldo":
 			_talla = Vector2(0.7, 1.3)
-			estallar(pies, [Juego.IMPULSO, Color.WHITE], 16, 340.0)
+			_flash(TemaUI.BOOST, 0.16)
+			estallar(pies, [TemaUI.BOOST, TemaUI.PRIMARY, Color.WHITE], 18, 360.0)
+			_grito("IMPULSO", TemaUI.BOOST, 44)
 			sonar("tambor")
 			for o in sim.obs:
 				if o.get("toque", -1.0) == sim.t:
@@ -717,15 +729,15 @@ func _efecto(ev: String) -> void:
 				if m.get("lista", false) and not m.get("vista", false):
 					m.vista = true
 					m.nodo.hide()
-					estallar(m.nodo.position, [Color.WHITE, Color("a9ccff")], 10, 210.0)
+					estallar(m.nodo.position, [Color.WHITE, TemaUI.GOLD, TemaUI.PRIMARY], 12, 230.0)
 					_a_la_luna(m.nodo.position)
 		"aplasta":
 			for o in sim.obs:
 				if o.get("roto", false) and not o.get("visto", false):
 					o.visto = true
 					o.nodo.romper()
-					var tonos := [Color("ff7a34"), Color("4a1020"), Color("ffc27a")] if o.act == "hurt" else [Color("7fd6a0"), Juego.color("hoja"), Juego.color("oscuro")]
-					estallar(Vector2(o.x + o.w / 2.0, -o.y0 - 20), tonos, 14, 360.0)
+					var tonos := [TemaUI.DANGER, Color("3a0c22"), TemaUI.PRIMARY] if o.act == "hurt" else [TemaUI.BOOST, Juego.color("hoja"), Juego.color("oscuro")]
+					estallar(Vector2(o.x + o.w / 2.0, -o.y0 - 20), tonos, 16, 360.0)
 			_temblor = maxf(_temblor, 0.3)
 			sonar("aplasta")
 		"sena":
@@ -734,29 +746,44 @@ func _efecto(ev: String) -> void:
 		"sena_fin":
 			_temblor = maxf(_temblor, 0.45)
 			_pulso = 0.4
-			estallar(pies + Vector2(0, -50), [Color.WHITE, Color("a9ccff")], 14, 260.0)
+			_flash(TemaUI.SECONDARY, 0.16)
+			estallar(pies + Vector2(0, -50), [Color.WHITE, TemaUI.SECONDARY, TemaUI.PRIMARY], 16, 280.0)
+			_grito("BURLA +35", TemaUI.SECONDARY_SOFT, 44)
 			sonar("furia")
 		"aviso":
 			sonar("aviso")
-			_grito("↓  ¡agáchate!")
+			_grito("↓  ¡AGÁCHATE!", TemaUI.DANGER_SOFT, 54)
 		"escupe":
 			sonar("escupe")
 
 
-func _grito(texto: String) -> void:
+func _flash(tono: Color, alfa := 0.25) -> void:
+	if not _destello:
+		return
+	_destello.color = Color(tono, alfa)
+	var tw := _destello.create_tween()
+	tw.tween_property(_destello, "color:a", 0.0, 0.22)
+
+
+func _grito(texto: String, tono := TemaUI.PRIMARY_SOFT, talla := 52) -> void:
 	var l := Label.new()
 	l.text = texto
 	l.theme = panel.theme
-	l.add_theme_font_size_override("font_size", 54)
-	l.add_theme_color_override("font_color", Color("ffd0a8"))
-	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
-	l.position = Vector2(560, 480)
-	l.size = Vector2(800, 70)
+	l.add_theme_font_size_override("font_size", talla)
+	l.add_theme_color_override("font_color", tono)
+	l.add_theme_color_override("font_outline_color", TemaUI.BG_DEEP)
+	l.add_theme_constant_override("outline_size", 10)
+	l.position = Vector2(560, 450)
+	l.size = Vector2(800, 74)
+	l.pivot_offset = l.size / 2.0
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.scale = Vector2.ONE * 0.72
 	_interfaz.add_child(l)
-	var c := l.create_tween()
-	c.tween_property(l, "modulate:a", 0.0, 0.35).set_delay(0.9)
-	c.tween_callback(l.queue_free)
+	var c := l.create_tween().set_parallel()
+	c.tween_property(l, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	c.tween_property(l, "position:y", 412.0, 0.95).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	c.tween_property(l, "modulate:a", 0.0, 0.35).set_delay(0.65)
+	c.chain().tween_callback(l.queue_free)
 
 
 ## El pedazo recogido vuela hasta la luna del cielo.
@@ -825,12 +852,19 @@ func _soltar(p: Vector2, colores: Array, n: int, fuerza: float, tex: Texture2D, 
 	q.emitting = true
 
 
-# ---------- pausa y final ----------
+# ---------- pausa y final (tarjetas Cyberpunk Neón) ----------
 
 func pausar(si: bool) -> void:
 	get_tree().paused = si
 	if si:
-		_panel("pausa", "↑ o espacio: salta        ↓: se desliza o baja de un puente\n→: corre más, gasta luz        ←: grosería, da luz y la enfurece", [["Seguir", pausar.bind(false)], ["Reiniciar", _reiniciar], ["Menú", _al_menu]])
+		_panel(
+			"pausa",
+			"↑ / Espacio: saltar   ·   ↓: deslizar / bajar\n→: acelerar (gasta luz)   ·   ←: burla (+35 luz)",
+			[["Reanudar", pausar.bind(false)], ["Reiniciar", _reiniciar], ["Menú", _al_menu]],
+			-1,
+			TemaUI.SECTORES[Juego.nivel] + " · PAUSA",
+			TemaUI.PRIMARY
+		)
 	else:
 		panel.hide()
 
@@ -847,54 +881,138 @@ func _terminar() -> void:
 	else:
 		_temblor = 1.0
 	await get_tree().create_timer(1.6).timeout
+	var pct := int(round(parte * 100.0))
 	if gano:
-		var texto := "Golpes: %d        Luna recogida: %d de %d" % [sim.golpes, sim.juntadas, sim.mazorcas.size()]
+		var texto := "Sector «%s» completado." % Juego.MUNDOS[Juego.nivel].nombre
 		if Juego.nivel == 4:
-			texto += "\nLa luna volvió a su sitio. Pompón, por fin, puede dormir."
+			texto = "La luna volvió a su sitio. Pompón, por fin, puede dormir."
 		var botones := [["Menú", _al_menu], ["Repetir", _reiniciar]]
 		if Juego.nivel < 4:
-			botones.push_front(["Siguiente", _siguiente])
-		_panel("entero" if parte >= 1.0 else "gano", texto, botones, Juego.cuantas(sim.golpes))
+			botones.push_front(["Siguiente sector", _siguiente])
+		_panel(
+			"entero" if parte >= 1.0 else "gano",
+			texto,
+			botones,
+			Juego.cuantas(sim.golpes),
+			TemaUI.SECTORES[Juego.nivel] + " · TRANSMISIÓN COMPLETA",
+			TemaUI.GOLD,
+			[["GOLPES", str(sim.golpes)], ["LUNA", "%d/%d" % [sim.juntadas, sim.mazorcas.size()]], ["RECOLECTADO", "%d%%" % pct]]
+		)
 	else:
-		_panel("perdio", CONSEJOS[Juego.nivel], [["Reintentar", _reiniciar], ["Menú", _al_menu]])
+		var avance := int(round(clampf(sim.x / sim.largo, 0.0, 1.0) * 100.0))
+		_panel(
+			"perdio",
+			CONSEJOS[Juego.nivel],
+			[["Reintentar", _reiniciar], ["Menú", _al_menu]],
+			-1,
+			TemaUI.SECTORES[Juego.nivel] + " · SEÑAL INTERCEPTADA",
+			TemaUI.DANGER,
+			[["AVANCE", "%d%%" % avance], ["LUNA", "%d/%d" % [sim.juntadas, sim.mazorcas.size()]], ["GOLPES", str(sim.golpes)]]
+		)
 
 
-func _panel(cabeza: String, texto: String, botones: Array, estrellas := -1) -> void:
+func _panel(cabeza: String, texto: String, botones: Array, estrellas := -1, insignia := "", acento := TemaUI.PRIMARY, metricas: Array = []) -> void:
 	for h in panel.get_children():
 		panel.remove_child(h)
 		h.queue_free()
+	var centro := CenterContainer.new()
+	centro.set_anchors_preset(Control.PRESET_FULL_RECT)
+	panel.add_child(centro)
+
+	var tarjeta := PanelContainer.new()
+	tarjeta.custom_minimum_size = Vector2(960, 0)
+	tarjeta.add_theme_stylebox_override("panel", TemaUI.estilo_tarjeta(acento))
+	centro.add_child(tarjeta)
+
 	var caja := VBoxContainer.new()
-	caja.set_anchors_preset(Control.PRESET_FULL_RECT)
 	caja.alignment = BoxContainer.ALIGNMENT_CENTER
-	caja.add_theme_constant_override("separation", 34)
-	panel.add_child(caja)
+	caja.add_theme_constant_override("separation", 26)
+	tarjeta.add_child(caja)
+
+	if insignia != "":
+		var wrap := CenterContainer.new()
+		var chip := PanelContainer.new()
+		chip.add_theme_stylebox_override("panel", TemaUI.estilo_chip(Color(acento, 0.55), Color(acento, 0.10)))
+		var lbl := Label.new()
+		lbl.text = insignia
+		lbl.add_theme_font_size_override("font_size", 20)
+		lbl.add_theme_color_override("font_color", acento)
+		chip.add_child(lbl)
+		wrap.add_child(chip)
+		caja.add_child(wrap)
+
 	var t := _letrero(cabeza, Rect2())
-	t.custom_minimum_size = Vector2(900, 120)
+	t.custom_minimum_size = Vector2(840, 112)
+	t.modulate = Color.WHITE if acento == TemaUI.PRIMARY else acento.lerp(Color.WHITE, 0.35)
 	caja.add_child(t)
+
 	if estrellas >= 0:
 		var fila := Control.new()
-		fila.custom_minimum_size = Vector2(900, 84)
+		fila.custom_minimum_size = Vector2(840, 82)
 		fila.draw.connect(func() -> void:
 			for k in 3:
-				Tablero.estrella(fila, Vector2(fila.size.x / 2.0 + (k - 1) * 100.0, 42), 38, Color("ffe9a8") if k < estrellas else Color(1, 1, 1, 0.14)))
+				var c := Vector2(fila.size.x / 2.0 + (k - 1) * 102.0, 41.0)
+				if k < estrellas:
+					fila.draw_texture_rect(Juego.suave(), Rect2(c - Vector2(54, 54), Vector2(108, 108)), false, Color(TemaUI.GOLD, 0.35))
+				Tablero.estrella(fila, c, 36, TemaUI.GOLD if k < estrellas else Color(1, 1, 1, 0.14)))
 		caja.add_child(fila)
+
+	if not metricas.is_empty():
+		var fila_m := HBoxContainer.new()
+		fila_m.alignment = BoxContainer.ALIGNMENT_CENTER
+		fila_m.add_theme_constant_override("separation", 18)
+		for m in metricas:
+			var card := PanelContainer.new()
+			card.custom_minimum_size = Vector2(210, 0)
+			card.add_theme_stylebox_override("panel", TemaUI.estilo_chip(Color(acento, 0.28), Color(0.04, 0.05, 0.10, 0.85)))
+			var v := VBoxContainer.new()
+			v.add_theme_constant_override("separation", 4)
+			var k_lbl := Label.new()
+			k_lbl.text = m[0]
+			k_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			k_lbl.add_theme_font_size_override("font_size", 17)
+			k_lbl.add_theme_color_override("font_color", TemaUI.TEXT_MUTED)
+			var v_lbl := Label.new()
+			v_lbl.text = m[1]
+			v_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			v_lbl.add_theme_font_size_override("font_size", 32)
+			v_lbl.add_theme_color_override("font_color", TemaUI.PRIMARY_SOFT)
+			v.add_child(k_lbl)
+			v.add_child(v_lbl)
+			card.add_child(v)
+			fila_m.add_child(card)
+		caja.add_child(fila_m)
+
 	var l := Label.new()
 	l.text = texto
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.add_theme_constant_override("line_spacing", 14)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.add_theme_font_size_override("font_size", 26)
+	l.add_theme_color_override("font_color", TemaUI.TEXT_MUTED)
+	l.add_theme_constant_override("line_spacing", 10)
 	caja.add_child(l)
+
 	var linea := HBoxContainer.new()
 	linea.alignment = BoxContainer.ALIGNMENT_CENTER
-	linea.add_theme_constant_override("separation", 28)
+	linea.add_theme_constant_override("separation", 22)
 	caja.add_child(linea)
-	for b in botones:
+	for i in botones.size():
+		var b: Array = botones[i]
 		var x := Button.new()
 		x.text = b[0]
 		x.pressed.connect(b[1])
+		if i == 0:
+			TemaUI.boton_primario(x, acento)
+		TemaUI.animar_boton(x)
 		linea.add_child(x)
+
 	panel.show()
 	panel.modulate.a = 0.0
-	panel.create_tween().tween_property(panel, "modulate:a", 1.0, 0.2)
+	tarjeta.scale = Vector2.ONE * 0.94
+	tarjeta.pivot_offset = tarjeta.size / 2.0
+	var tw := panel.create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.tween_property(panel, "modulate:a", 1.0, 0.22)
+	tw.tween_property(tarjeta, "scale", Vector2.ONE, 0.26)
 	(linea.get_child(0) as Button).grab_focus()
 
 

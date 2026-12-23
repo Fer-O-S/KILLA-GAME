@@ -19,9 +19,9 @@ func _draw() -> void:
 		q.append(Vector2.from_angle(lerpf(-1.9, 1.9, k / 14.0)) * 14.0)
 	for k in 13:
 		q.append(Vector2(-6.5, 0) + Vector2.from_angle(lerpf(1.42, -1.42, k / 12.0)) * 13.4)
-	draw_colored_polygon(q, Color.WHITE)
+	draw_colored_polygon(q, Color("e6fbff"))
 	q.append(q[0])
-	draw_polyline(q, Juego.color("luz").lerp(Color("9fc4ff"), 0.4), 1.6, true)
+	draw_polyline(q, TemaUI.PRIMARY, 2.2, true)
 
 
 func _process(_d: float) -> void:

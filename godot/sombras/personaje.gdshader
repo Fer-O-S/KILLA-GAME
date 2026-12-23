@@ -3,7 +3,7 @@ shader_type canvas_item;
 uniform vec4 tinte : source_color = vec4(0.62, 0.68, 0.95, 1.0);
 uniform vec4 borde : source_color = vec4(0.8, 0.9, 1.0, 1.0);
 uniform vec2 hacia = vec2(6.0, -6.0);
-uniform float filo = 0.8;
+uniform float filo = 0.92;
 
 void fragment() {
 	vec4 t = texture(TEXTURE, UV);
