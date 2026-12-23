@@ -158,19 +158,19 @@ func _esquirla(x: float, w: float, h: float, inc: float) -> void:
 	var p := Vector2(x + inc, y - h)
 	var hombro := Vector2(x + inc * 0.4 - w * 0.36, y - h * 0.52)
 	var m := Vector2(x + w * 0.06, y)
-	draw_polygon([a, hombro, p, m], [Color("ff5a24"), Color("4a1020"), Color("ffb070"), Color("8a1c1c")])
-	draw_polygon([m, p, b], [Color("ff7a34"), Color("ffd9a0"), Color("2a0818")])
-	draw_polyline_colors([a, hombro, p, b], [Color("ff8a3a"), Color("ff5a2a"), Color("fff2c8"), Color("ff6a2a")], 2.2, true)
+	draw_polygon([a, hombro, p, m], [Color("ff2a5f"), Color("2a0820"), Color("ff8ab0"), Color("6e0f38")])
+	draw_polygon([m, p, b], [Color("ff2a5f"), Color("ffd6e4"), Color("140618")])
+	draw_polyline_colors([a, hombro, p, b], [Color("ff2a5f"), Color("ff5c8a"), Color("ffffff"), Color("ff2a5f")], 2.4, true)
 
 
 func _monolito() -> void:
 	var y := -base + 4.0
 	var h := alto + 6.0
 	var q := PackedVector2Array([Vector2(-5, y), Vector2(-1, y - h * 0.9), Vector2(ancho * 0.45, y - h), Vector2(ancho - 2, y - h * 0.86), Vector2(ancho + 5, y)])
-	draw_polygon(q, [Color("6a1622"), Color("2a0a1c"), Color("3a0f22"), Color("16040f"), Color("4a0f1c")])
+	draw_polygon(q, [Color("4a0c28"), Color("180822"), Color("280c36"), Color("0e0516"), Color("380a22")])
 	var c := q.duplicate()
-	draw_polyline_colors(c, [Color("ff6a2a"), Color("ff8a4a"), Color("fff0c0"), Color("ff8a4a"), Color("ff4a1f")], 2.6, true)
-	var g := Color("ffb060")
+	draw_polyline_colors(c, [Color("ff2a5f"), Color("ff5c8a"), Color("ffd6e4"), Color("ff5c8a"), Color("ff2a5f")], 2.8, true)
+	var g := Color("ff5c8a")
 	var cx := ancho / 2.0
 	var cy := y - h * 0.62
 	draw_polyline([Vector2(cx - 10, cy - 10), Vector2(cx + 10, cy - 10), Vector2(cx + 10, cy + 4), Vector2(cx - 3, cy + 4), Vector2(cx - 3, cy - 3)], g, 3.0, true)
@@ -196,7 +196,7 @@ func _encender_roca() -> void:
 	_fuego.scale_amount_max = 0.24
 	var g := Gradient.new()
 	g.offsets = [0.0, 0.35, 1.0]
-	g.colors = [Color("ffe9a8"), Color("ff6a24"), Color(0.5, 0.05, 0.1, 0)]
+	g.colors = [Color("ffd6e4"), Color("ff2a5f"), Color(0.45, 0.04, 0.25, 0)]
 	_fuego.color_ramp = g
 	add_child(_fuego)
 	var cuerpo := Node2D.new()
@@ -207,11 +207,11 @@ func _encender_roca() -> void:
 		for k in 10:
 			var a := k / 10.0 * TAU
 			q.append(Vector2(cos(a) * ancho * 0.56, sin(a) * alto * 0.58) * _azar.randf_range(0.88, 1.12))
-			tono.append(Color("3a0f1c").lerp(Color("ff7a34"), 0.5 + 0.5 * sin(a + 0.5)))
+			tono.append(Color("1c0824").lerp(Color("ff2a5f"), 0.5 + 0.5 * sin(a + 0.5)))
 		cuerpo.draw_polygon(q, tono)
 		q.append(q[0])
-		cuerpo.draw_polyline(q, Color("ffc27a"), 2.5, true)
-		cuerpo.draw_polyline([Vector2(-14, -10), Vector2(-2, -2), Vector2(-7, 7), Vector2(9, 14)], Color("ffe2a0"), 3.0, true))
+		cuerpo.draw_polyline(q, Color("ff7ea0"), 2.6, true)
+		cuerpo.draw_polyline([Vector2(-14, -10), Vector2(-2, -2), Vector2(-7, 7), Vector2(9, 14)], Color("ffd6e4"), 3.0, true))
 	add_child(cuerpo)
 
 
@@ -270,9 +270,9 @@ func _casa() -> void:
 		var v := y + alto * 0.42
 		var h := alto * 0.32
 		draw_colored_polygon([Vector2(x - 4, v + h + 4), Vector2(x, v - 4), Vector2(x + 28, v - 4), Vector2(x + 32, v + h + 4)], _oscuro)
-		draw_polygon([Vector2(x, v + h), Vector2(x + 3, v), Vector2(x + 25, v), Vector2(x + 28, v + h)], [Color("ffb04a"), Color("ffdf94"), Color("ffdf94"), Color("ffb04a")])
+		draw_polygon([Vector2(x, v + h), Vector2(x + 3, v), Vector2(x + 25, v), Vector2(x + 28, v + h)], [TemaUI.PRIMARY, Color("b8f8ff"), Color("b8f8ff"), TemaUI.PRIMARY])
 		draw_line(Vector2(x + 14, v), Vector2(x + 14, v + h), _oscuro, 3.0)
-		draw_texture_rect(Juego.suave(), Rect2(x - 56, v - 50, 140, 130), false, Color(1.0, 0.66, 0.3, 0.42))
+		draw_texture_rect(Juego.suave(), Rect2(x - 56, v - 50, 140, 130), false, Color(TemaUI.PRIMARY, 0.34))
 		x += 118.0
 	var paja := _oscuro.lerp(_piedra, 0.62)
 	var baja := _oscuro.lerp(_piedra, 0.22)

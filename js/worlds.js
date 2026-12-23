@@ -1,33 +1,33 @@
 'use strict';
-/* Escenarios: una paleta por tema y, dentro de cada uno, tres zonas con hito, utilería y luz propias. */
+/* Escenarios: paletas Cyberpunk Neón Oscuro (5 biomas nocturnos con rim-light y código de lectura nítido). */
 const THEMES = {
   terrazas: {
-    sky:['#2c6474', '#6fa9a0', '#f0d8a4', '#f6b47c'], sun:[905, 235, 46, '#fff3cf'], haze:'#e9cf9f', rim:'#ffe7a6', dark:'#1d2f33',
-    far:ramp('#5f8c8d', '#8fb1a2', '#f2d7a5'), mid:ramp('#2f5f5c', '#5d8a70', '#d9c883'), near:ramp('#1f4a45', '#3f7350', '#a7ad58'),
-    leaf:ramp('#173a35', '#3c6e42', '#c5bd5c'), stone:ramp('#39424a', '#84796a', '#e3c894'), earth:ramp('#2f2a2c', '#6d4c3a', '#b98a58'), wall:ramp('#6b4a3c', '#b98a5e', '#f1d29a'), roof:ramp('#43332f', '#8a6238', '#dcb565'), snow:1, mote:'#fff0b8',
-    zones:{campo:{mark:'andenes', back:'arbol casa arbol', set:'arbol agave agave casa', tint:['#ffd9a0', .1]}, andenes:{mark:'huaca', back:'muralla arbol muralla', set:'muralla agave arbol', tint:['#7fc4b4', .16]}, templo:{mark:'portada', back:'columna muralla', set:'columna muralla estandarte', tint:['#ff9d5c', .18]}}},
+    sky:['#060814', '#0e1635', '#172b5c', '#00a8c8'], sun:[905, 225, 50, '#00f0ff'], haze:'#12234a', rim:'#00f0ff', dark:'#070812', night:1,
+    far:ramp('#0d122c', '#1c2a5e', '#3876a8'), mid:ramp('#090e24', '#16244f', '#245880'), near:ramp('#070b1c', '#111d3d', '#1c4466'),
+    leaf:ramp('#062028', '#0e5c62', '#2ef2c8'), stone:ramp('#131932', '#2c3d68', '#7ce8ff'), earth:ramp('#0b0f20', '#18213e', '#2e4a70'), wall:ramp('#181d38', '#334272', '#70c4e8'), roof:ramp('#161433', '#3b2468', '#a855f7'), snow:1, mote:'#00f0ff',
+    zones:{campo:{mark:'andenes', back:'arbol casa arbol', set:'arbol agave agave casa', tint:['#00f0ff', .08]}, andenes:{mark:'huaca', back:'muralla arbol muralla', set:'muralla agave arbol', tint:['#a855f7', .12]}, templo:{mark:'portada', back:'columna muralla', set:'columna muralla estandarte', tint:['#ff2a5f', .12]}}},
   mercado: {
-    sky:['#8f4a4d', '#dd7f52', '#f7bd72', '#ffe3a8'], sun:[830, 260, 58, '#fff4d2'], haze:'#f8c684', rim:'#fff0b4', dark:'#35203a',
-    far:ramp('#b06a5c', '#d99468', '#ffd896'), mid:ramp('#8a4a55', '#c27a58', '#f5c27c'), near:ramp('#5f3550', '#a4604f', '#e6a866'),
-    leaf:ramp('#33383a', '#6d7a44', '#dcc068'), stone:ramp('#4a3346', '#a06f5c', '#f4c88c'), earth:ramp('#3a2636', '#8d5a48', '#dda06a'), wall:ramp('#7c4650', '#cf8a5f', '#ffdca0'), roof:ramp('#54303f', '#a9553f', '#eb9a5a'), mote:'#ffe6ae',
-    zones:{calle:{mark:'pueblo', back:'casa casa arbol', set:'casa casa vasijas', tint:['#ffd08a', .08]}, puestos:{mark:'cupula', back:'casa puesto casa', set:'puesto puesto estandarte', tint:['#d0547a', .13]}, plaza:{mark:'huaca', back:'casa estandarte casa', set:'casa puesto estandarte vasijas', tint:['#7d4a9a', .2]}}},
+    sky:['#090516', '#210d3d', '#6b1866', '#ff2a78'], sun:[830, 245, 62, '#ff5c93'], haze:'#3a124a', rim:'#ff62b0', dark:'#0b0616', night:1,
+    far:ramp('#1a0c33', '#421a5e', '#a8347c'), mid:ramp('#130926', '#2f154a', '#7c2a68'), near:ramp('#0c071b', '#22113a', '#552256'),
+    leaf:ramp('#121a2e', '#1f4e5e', '#46e6c8'), stone:ramp('#1b1332', '#442b5e', '#e288c8'), earth:ramp('#120c22', '#2a1a40', '#633770'), wall:ramp('#22163b', '#4d2b66', '#d878b8'), roof:ramp('#1c1030', '#5a1e52', '#ff4d8d'), mote:'#ff62b0',
+    zones:{calle:{mark:'pueblo', back:'casa casa arbol', set:'casa casa vasijas', tint:['#ff2a78', .08]}, puestos:{mark:'cupula', back:'casa puesto casa', set:'puesto puesto estandarte', tint:['#a855f7', .12]}, plaza:{mark:'huaca', back:'casa estandarte casa', set:'casa puesto estandarte vasijas', tint:['#00f0ff', .12]}}},
   puente: {
-    sky:['#0f4651', '#2f8078', '#93cba6', '#eef3c6'], sun:[700, 190, 40, '#fbffdc'], haze:'#b9dcb4', rim:'#e6ffc0', dark:'#07262b',
-    far:ramp('#4f918a', '#86bda0', '#dcedbd'), mid:ramp('#1f5f5d', '#458a6c', '#a9cf8c'), near:ramp('#0d4043', '#256650', '#7db266'),
-    leaf:ramp('#07302f', '#1f6a4a', '#a4d468'), stone:ramp('#12343a', '#4a7065', '#bcd4a0'), earth:ramp('#1c2a2a', '#5a5138', '#b3a368'), wall:ramp('#2b4a48', '#7a8f6c', '#dfe0a6'), roof:ramp('#22383a', '#6b6a3e', '#c9bd6c'), mote:'#e9ffb0', chasm:1,
-    zones:{selva:{mark:'penon', back:'helecho arbol', set:'arbol helecho helecho', tint:['#6fd2a0', .06]}, niebla:{mark:'puenteviejo', back:'arbol columna', set:'helecho columna arbol', tint:['#d6f0e4', .3]}, cascada:{mark:'cascada', back:'helecho arbol', set:'columna helecho arbol', tint:['#1d6f94', .2]}}},
+    sky:['#040c14', '#07222c', '#0e4d54', '#00e6b8'], sun:[700, 190, 44, '#7affdf'], haze:'#0a363c', rim:'#00f5b8', dark:'#040a10', night:1,
+    far:ramp('#061a24', '#0f3c46', '#2aa49c'), mid:ramp('#05141c', '#0b2d38', '#1b7a78'), near:ramp('#040e14', '#09222b', '#14585c'),
+    leaf:ramp('#041c1f', '#0b5450', '#3df5be'), stone:ramp('#0b1c26', '#1e424f', '#7ef2dc'), earth:ramp('#08131b', '#162d38', '#2f6870'), wall:ramp('#0e212c', '#254a56', '#72d8cc'), roof:ramp('#0c1a28', '#1e3e58', '#38c8d8'), mote:'#00f5b8', chasm:1,
+    zones:{selva:{mark:'penon', back:'helecho arbol', set:'arbol helecho helecho', tint:['#00f5b8', .07]}, niebla:{mark:'puenteviejo', back:'arbol columna', set:'helecho columna arbol', tint:['#00f0ff', .14]}, cascada:{mark:'cascada', back:'helecho arbol', set:'columna helecho arbol', tint:['#38bdf8', .14]}}},
   nevado: {
-    sky:['#272a5e', '#5d62ab', '#b9aede', '#ffd8d4'], sun:[850, 250, 36, '#fff6f0'], haze:'#cfc4ea', rim:'#ffffff', dark:'#1b1f4a',
-    far:ramp('#6f74b8', '#a7a5dc', '#ffe3e2'), mid:ramp('#464b94', '#8088cc', '#e8def8'), near:ramp('#34397c', '#7681c4', '#eef0ff'),
-    leaf:ramp('#23295e', '#5c78b8', '#d8ecff'), stone:ramp('#2a2d62', '#6a74b4', '#e9ecff'), earth:ramp('#23265a', '#5f6cb0', '#dfe6ff'), wall:ramp('#3a3d78', '#8b8cc8', '#f3e6f4'), roof:ramp('#3b3f80', '#a9b2e4', '#ffffff'), snow:1, mote:'#ffffff', cold:1,
-    zones:{glaciar:{mark:'glaciar', back:'hielo apacheta', set:'hielo hielo apacheta', tint:['#ffd2d8', .08]}, grieta:{mark:'arcohielo', back:'hielo columna', set:'hielo columna hielo', tint:['#2f58b4', .24]}, cima:{mark:'huaca', back:'apacheta hielo', set:'estandarte apacheta hielo', tint:['#8a4fb0', .2]}}},
+    sky:['#050819', '#0f1b47', '#25438e', '#7cc6ff'], sun:[850, 235, 40, '#d8f4ff'], haze:'#1b2c66', rim:'#7ceeff', dark:'#060918', night:1,
+    far:ramp('#0d1538', '#223678', '#74a8f0'), mid:ramp('#0a102b', '#192a62', '#4c7ad0'), near:ramp('#070c22', '#13204d', '#375eb0'),
+    leaf:ramp('#0b1a36', '#1c4678', '#7ceeff'), stone:ramp('#121a3c', '#2d4588', '#b8e8ff'), earth:ramp('#0c122d', '#1f3266', '#6da4e8'), wall:ramp('#172048', '#3a5296', '#c2e4ff'), roof:ramp('#1a2252', '#4b5db0', '#e6f6ff'), snow:1, mote:'#7ceeff', cold:1,
+    zones:{glaciar:{mark:'glaciar', back:'hielo apacheta', set:'hielo hielo apacheta', tint:['#00f0ff', .08]}, grieta:{mark:'arcohielo', back:'hielo columna', set:'hielo columna hielo', tint:['#a855f7', .14]}, cima:{mark:'huaca', back:'apacheta hielo', set:'estandarte apacheta hielo', tint:['#38bdf8', .14]}}},
   fiesta: {
-    sky:['#0a1236', '#2a2360', '#7b3a72', '#ee7d5c'], sun:[880, 170, 34, '#fff1cf'], haze:'#6d3a70', rim:'#ffbd6b', dark:'#0f0c2a', night:1,
-    far:ramp('#32295f', '#55386f', '#b05a72'), mid:ramp('#221e50', '#432e62', '#8f4a68'), near:ramp('#17153f', '#352650', '#7c4560'),
-    leaf:ramp('#12123a', '#2f3560', '#a56a5e'), stone:ramp('#1c1842', '#554066', '#e29a6c'), earth:ramp('#15112f', '#43304f', '#a8644f'), wall:ramp('#2a1f4a', '#6b3f5e', '#e08a5c'), roof:ramp('#1f1740', '#553052', '#c4684e'), mote:'#ffc772',
-    zones:{faroles:{mark:'pueblo', back:'casa farol casa', set:'farol casa farol', tint:['#ff8a4a', .05]}, danza:{mark:'inti', back:'casa farol estandarte', set:'farol puesto estandarte', tint:['#d0327a', .12]}, tambo:{mark:'portada', back:'columna farol', set:'farol estandarte columna casa', tint:['#2a49b0', .16]}}},
+    sky:['#08061a', '#261052', '#8f1b68', '#ff6e48'], sun:[880, 175, 44, '#ffd166'], haze:'#3b1554', rim:'#ffd166', dark:'#090716', night:1,
+    far:ramp('#160d36', '#3d1c66', '#b83c78'), mid:ramp('#110a2a', '#2c1550', '#8c2e68'), near:ramp('#0b0820', '#20113d', '#642458'),
+    leaf:ramp('#0d1230', '#1f3660', '#4ad8c8'), stone:ramp('#171238', '#3e2968', '#f08cc0'), earth:ramp('#100c26', '#281a48', '#6e3a6c'), wall:ramp('#1e1542', '#4c2c6e', '#e888a8'), roof:ramp('#181036', '#4a205c', '#ff6278'), mote:'#ffd166',
+    zones:{faroles:{mark:'pueblo', back:'casa farol casa', set:'farol casa farol', tint:['#ff2a5f', .06]}, danza:{mark:'inti', back:'casa farol estandarte', set:'farol puesto estandarte', tint:['#a855f7', .12]}, tambo:{mark:'portada', back:'columna farol', set:'farol estandarte columna casa', tint:['#00f0ff', .14]}}},
 };
-const CLOTH = ['#b8323a', '#e0a23a', '#1f7f86', '#f0e0b8', '#7a2c5e'];
+const CLOTH = ['#ff2a5f', '#ffd166', '#00f0ff', '#f4f4f6', '#a855f7'];
 
 /* ---------- Utilería. Origen: centro de la base. T = tema ya velado por la distancia ---------- */
 const PROPS = {
@@ -145,12 +145,23 @@ function seamless(s){
 function skyLayer(T, r){
   const c = v => at(T.sky, v), [sx, sy, sr, sc] = T.sun;
   for (let y = 0; y < H; y += 4) rect(c(y / 520), 0, y, W, 5);
-  for (let n = 0; n < 9; n++){ const y = n * 62, q = [-9, H]; for (let x = -9; x <= W + 60; x += 60) q.push(x, y + Math.sin(x / 170 + n * 2) * 9 + r() * 7); q.push(W + 9, H); g.fillStyle = c((n + .5) / 9); g.fill(pts(...q)); }      // cielo en franjas planas
-  if (T.night || T.cold) for (let k = 0; k < 130; k++){ const y = r() * r() * 380, s = 1 + r() * 2.2; glow('#fff4d4', r() * W, y, s * 2.6, .85); }
-  if (T.cold) for (let k = 0; k < 90; k++){ const u = k / 90; dab(['#7ff0d0', '#a48cff', '#ff9ad4'][k % 3], u * W, 105 + Math.sin(u * 7) * 42 + r() * 30, 150, 34, -1.45, .13); }
-  ball(sc + '30', sx, sy, sr * 2.3); ball(sc + '55', sx, sy, sr * 1.6); ball(sc, sx, sy, sr);
-  for (let k = 0; k < 8; k++){                          // nubes de gouache, encendidas del lado del sol
-    const x = r() * W, y = 70 + r() * 250, s = .6 + r() * .9; const b = [[-88, 4, 46, 9], [-40, -6, 44, 17], [14, -13, 50, 24], [66, -3, 46, 15], [112, 5, 40, 8]]; for (const [m, dy] of [[.38, 6], [.72, 0]]){ g.fillStyle = mix(c(y / 520), T.night ? T.haze : '#ffffff', m); const p = new Path2D(); for (const [a, e, i, j] of b) p.addPath(egg(x + a * s, y + (e + dy) * s, i * s, j * s)); g.fill(p); }
+  for (let n = 0; n < 9; n++){ const y = n * 62, q = [-9, H]; for (let x = -9; x <= W + 60; x += 60) q.push(x, y + Math.sin(x / 170 + n * 2) * 8 + r() * 6); q.push(W + 9, H); g.fillStyle = c((n + .5) / 9); g.fill(pts(...q)); }
+  // Campo estelar ciber-nocturno
+  for (let k = 0; k < 140; k++){ const y = r() * r() * 380, s = 1 + r() * 2; glow(k % 4 === 0 ? T.rim : '#e8f4ff', r() * W, y, s * 2.4, .82); }
+  if (T.cold) for (let k = 0; k < 90; k++){ const u = k / 90; dab(['#00f0ff', '#a855f7', '#ff2a85'][k % 3], u * W, 105 + Math.sin(u * 7) * 42 + r() * 30, 150, 34, -1.45, .16); }
+  // Astro holográfico con cortes synthwave
+  glow(sc, sx, sy, sr * 2.8, .35);
+  ball(sc + '33', sx, sy, sr * 1.9);
+  g.save();
+  const disc = egg(sx, sy, sr);
+  g.clip(disc);
+  const sg = g.createLinearGradient(sx, sy - sr, sx, sy + sr);
+  sg.addColorStop(0, '#ffffff'); sg.addColorStop(.55, sc); sg.addColorStop(1, T.sky[2]);
+  rect(sg, sx - sr, sy - sr, sr * 2, sr * 2);
+  for (let k = 0; k < 5; k++){ const cy = sy + sr * (.1 + k * .18); rect(c(cy / 520), sx - sr - 4, cy, sr * 2 + 8, 2.2 + k * 1.3); }
+  g.restore();
+  for (let k = 0; k < 7; k++){
+    const x = r() * W, y = 70 + r() * 240, s = .6 + r() * .85; const b = [[-88, 4, 46, 9], [-40, -6, 44, 17], [14, -13, 50, 24], [66, -3, 46, 15], [112, 5, 40, 8]]; for (const [m, dy] of [[.35, 6], [.62, 0]]){ g.fillStyle = mix(c(y / 520), T.rim, m * .45); const p = new Path2D(); for (const [a, e, i, j] of b) p.addPath(egg(x + a * s, y + (e + dy) * s, i * s, j * s)); g.fill(p); }
   }
 }
 function peaks(T, R, r, n, h0, h1, snow){
@@ -180,8 +191,10 @@ function groundLayer(T, r){                                // y = 20 es la líne
   const n = 160; mass(pts(-70, 20, TW + 70, 20, TW + 70, n + 60, -70, n + 60), [-70, 20, TW + 140, n + 40], T.earth, r, {s:40, n:1000, ang:.03, lit:(u, v) => .62 - v * .85});
   for (let k = 0; k < 46; k++){ const w = 16 + r() * 44, x = 6 + r() * (TW - w - 12), y = 36 + r() ** 1.4 * 90, h = w * (.35 + r() * .25); mass(slab(x, y, w, h, r, 7), [x, y, w, h], haze(T.stone, T.dark, .3 + (y - 30) / 190), r, {s:14, n:9, ang:.1, rim:T.rim, rw:2}); }
   for (let x = 0; x < TW; x += 9) dab(T.earth[6 + (r() * 2 | 0)], x, 23 + r() * 3, 30, 8, (r() - .5) * .1, .85);
-  if (T.cold) for (let x = 0; x < TW; x += 14) dab(r() < .7 ? '#ffffff' : T.earth[6], x, 22 + r() * 6, 44, 13, (r() - .5) * .12, .9);
+  if (T.cold) for (let x = 0; x < TW; x += 14) dab(r() < .7 ? '#d8f4ff' : T.earth[6], x, 22 + r() * 6, 44, 13, (r() - .5) * .12, .9);
   else for (let x = 6; x < TW - 6; x += T.snow ? 5 : 15){ const h = 6 + r() * (T.snow ? 14 : 9); blade(T.leaf[2 + (r() * 6 | 0)], x, 24, h, (r() - .3) * 11, 1.8); }
+  // Filo neón de lectura clara para el suelo jugable
+  line(T.rim, 2.6, 0, 20.5, TW, 20.5);
 }
 const foreProps = {                                        // siluetas desenfocadas en primer plano
   terrazas:(T, r) => PROPS.agave[2](T, r), puente:(T, r) => PROPS.helecho[2](T, r), nevado:(T, r) => PROPS.apacheta[2](T, r), mercado:(T, r) => PROPS.vasijas[2](T, r), fiesta:(T, r) => PROPS.agave[2](T, r),
@@ -230,6 +243,6 @@ function backdrop(w, cx, cy, t){                           // todo lo que queda 
   const q = g.createLinearGradient(0, 330, 0, G + 20 + cy); q.addColorStop(0, T.haze + '00'); q.addColorStop(1, T.haze + (T.night ? '58' : '88')); rect(q, 0, 330, W, H - 330);   // aire entre el fondo y la acción
 }
 function fireworks(t){
-  for (let n = 0; n < 3; n++){ const q = Math.floor(t * .45 + n / 3), u = mod(t * .45 + n / 3, 1), x = 150 + mod(q * 317 + n * 260, 900), y = 80 + mod(q * 71, 130), c = ['#ffc85e', '#ff7a5c', '#8fd8d0'][(q + n) % 3]; if (u > .85) continue;
-    glow(c, x, y, 120 * u + 30, .4 * (1 - u)); for (let m = 0; m < 22; m++){ const a = m / 22 * TAU, d = Math.sqrt(u) * (60 + m % 3 * 22); glow(c, x + Math.cos(a) * d, y + Math.sin(a) * d + u * u * 40, 6, 1 - u); } }
+  for (let n = 0; n < 3; n++){ const q = Math.floor(t * .45 + n / 3), u = mod(t * .45 + n / 3, 1), x = 150 + mod(q * 317 + n * 260, 900), y = 80 + mod(q * 71, 130), c = ['#00f0ff', '#ff2a5f', '#ffd166'][(q + n) % 3]; if (u > .85) continue;
+    glow(c, x, y, 120 * u + 30, .42 * (1 - u)); for (let m = 0; m < 22; m++){ const a = m / 22 * TAU, d = Math.sqrt(u) * (60 + m % 3 * 22); glow(c, x + Math.cos(a) * d, y + Math.sin(a) * d + u * u * 40, 6, 1 - u); } }
 }
