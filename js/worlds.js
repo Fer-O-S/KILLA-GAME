@@ -1,33 +1,33 @@
 'use strict';
-/* Escenarios: paletas Cyberpunk Neón Oscuro (5 biomas nocturnos con rim-light y código de lectura nítido). */
+/* Escenarios: paletas cálidas de ilustración 2D clásica (estilo Extreme Pamplona / animación a tinta). */
 const THEMES = {
   terrazas: {
-    sky:['#060814', '#0e1635', '#172b5c', '#00a8c8'], sun:[905, 225, 50, '#00f0ff'], haze:'#12234a', rim:'#00f0ff', dark:'#070812', night:1,
-    far:ramp('#0d122c', '#1c2a5e', '#3876a8'), mid:ramp('#090e24', '#16244f', '#245880'), near:ramp('#070b1c', '#111d3d', '#1c4466'),
-    leaf:ramp('#062028', '#0e5c62', '#2ef2c8'), stone:ramp('#131932', '#2c3d68', '#7ce8ff'), earth:ramp('#0b0f20', '#18213e', '#2e4a70'), wall:ramp('#181d38', '#334272', '#70c4e8'), roof:ramp('#161433', '#3b2468', '#a855f7'), snow:1, mote:'#00f0ff',
-    zones:{campo:{mark:'andenes', back:'arbol casa arbol', set:'arbol agave agave casa', tint:['#00f0ff', .08]}, andenes:{mark:'huaca', back:'muralla arbol muralla', set:'muralla agave arbol', tint:['#a855f7', .12]}, templo:{mark:'portada', back:'columna muralla', set:'columna muralla estandarte', tint:['#ff2a5f', .12]}}},
+    sky:['#3888b8', '#7ac4d4', '#f5e2b0', '#f7be82'], sun:[905, 225, 48, '#fff4cf'], haze:'#ead19e', rim:'#fff0bd', dark:'#222a2e',
+    far:ramp('#5a8f96', '#8cb5a6', '#f2daaa'), mid:ramp('#34685e', '#5d8e6c', '#d9c986'), near:ramp('#225042', '#447a4d', '#adc05e'),
+    leaf:ramp('#1b4232', '#3f7640', '#c8c45e'), stone:ramp('#4b4642', '#94836e', '#ead09e'), earth:ramp('#453328', '#8a6042', '#d2a26e'), wall:ramp('#7e5442', '#c89668', '#f6daa6'), roof:ramp('#5c2d2a', '#b23e36', '#e88b5a'), snow:1, mote:'#fff2be',
+    zones:{campo:{mark:'andenes', back:'arbol casa arbol', set:'arbol agave agave casa', tint:['#ffdca0', .08]}, andenes:{mark:'huaca', back:'muralla arbol muralla', set:'muralla agave arbol', tint:['#82c8b6', .12]}, templo:{mark:'portada', back:'columna muralla', set:'columna muralla estandarte', tint:['#ffa260', .14]}}},
   mercado: {
-    sky:['#090516', '#210d3d', '#6b1866', '#ff2a78'], sun:[830, 245, 62, '#ff5c93'], haze:'#3a124a', rim:'#ff62b0', dark:'#0b0616', night:1,
-    far:ramp('#1a0c33', '#421a5e', '#a8347c'), mid:ramp('#130926', '#2f154a', '#7c2a68'), near:ramp('#0c071b', '#22113a', '#552256'),
-    leaf:ramp('#121a2e', '#1f4e5e', '#46e6c8'), stone:ramp('#1b1332', '#442b5e', '#e288c8'), earth:ramp('#120c22', '#2a1a40', '#633770'), wall:ramp('#22163b', '#4d2b66', '#d878b8'), roof:ramp('#1c1030', '#5a1e52', '#ff4d8d'), mote:'#ff62b0',
-    zones:{calle:{mark:'pueblo', back:'casa casa arbol', set:'casa casa vasijas', tint:['#ff2a78', .08]}, puestos:{mark:'cupula', back:'casa puesto casa', set:'puesto puesto estandarte', tint:['#a855f7', .12]}, plaza:{mark:'huaca', back:'casa estandarte casa', set:'casa puesto estandarte vasijas', tint:['#00f0ff', .12]}}},
+    sky:['#6e9ac4', '#c9d8dc', '#fce0a8', '#f5aa6e'], sun:[830, 240, 56, '#fff5d6'], haze:'#f4c68e', rim:'#fff2c0', dark:'#352128',
+    far:ramp('#a27064', '#d49a74', '#fce0a8'), mid:ramp('#824e52', '#c27c5c', '#f5c484'), near:ramp('#5e3844', '#a86450', '#e8af70'),
+    leaf:ramp('#304436', '#668246', '#d8c668'), stone:ramp('#523a3a', '#a87860', '#f4d098'), earth:ramp('#4a352b', '#986c4e', '#e2b682'), wall:ramp('#9c6852', '#e2b88c', '#fff0ce'), roof:ramp('#7a2228', '#cc3038', '#f27c5c'), mote:'#ffe9b4',
+    zones:{calle:{mark:'pueblo', back:'casa casa arbol', set:'casa casa vasijas', tint:['#ffd48e', .06]}, puestos:{mark:'cupula', back:'casa puesto casa', set:'puesto puesto estandarte', tint:['#e05868', .10]}, plaza:{mark:'huaca', back:'casa estandarte casa', set:'casa puesto estandarte vasijas', tint:['#9a588c', .14]}}},
   puente: {
-    sky:['#040c14', '#07222c', '#0e4d54', '#00e6b8'], sun:[700, 190, 44, '#7affdf'], haze:'#0a363c', rim:'#00f5b8', dark:'#040a10', night:1,
-    far:ramp('#061a24', '#0f3c46', '#2aa49c'), mid:ramp('#05141c', '#0b2d38', '#1b7a78'), near:ramp('#040e14', '#09222b', '#14585c'),
-    leaf:ramp('#041c1f', '#0b5450', '#3df5be'), stone:ramp('#0b1c26', '#1e424f', '#7ef2dc'), earth:ramp('#08131b', '#162d38', '#2f6870'), wall:ramp('#0e212c', '#254a56', '#72d8cc'), roof:ramp('#0c1a28', '#1e3e58', '#38c8d8'), mote:'#00f5b8', chasm:1,
-    zones:{selva:{mark:'penon', back:'helecho arbol', set:'arbol helecho helecho', tint:['#00f5b8', .07]}, niebla:{mark:'puenteviejo', back:'arbol columna', set:'helecho columna arbol', tint:['#00f0ff', .14]}, cascada:{mark:'cascada', back:'helecho arbol', set:'columna helecho arbol', tint:['#38bdf8', .14]}}},
+    sky:['#1e6478', '#4fa098', '#a6d8b4', '#f2f5cc'], sun:[700, 190, 42, '#fcffe0'], haze:'#c0e2bc', rim:'#eaffc6', dark:'#112b2e',
+    far:ramp('#529890', '#8ac2a4', '#e0f0c2'), mid:ramp('#246660', '#489070', '#afd490'), near:ramp('#144644', '#2a6e54', '#82b86c'),
+    leaf:ramp('#0d3630', '#24724e', '#aad86e'), stone:ramp('#223c40', '#5a7a6e', '#c4d8a8'), earth:ramp('#362c22', '#785a3a', '#c8a46e'), wall:ramp('#38524c', '#889c78', '#e6e8b2'), roof:ramp('#3a382e', '#846e42', '#d4c474'), mote:'#ecffb6', chasm:1,
+    zones:{selva:{mark:'penon', back:'helecho arbol', set:'arbol helecho helecho', tint:['#76d6a6', .05]}, niebla:{mark:'puenteviejo', back:'arbol columna', set:'helecho columna arbol', tint:['#daf2e6', .22]}, cascada:{mark:'cascada', back:'helecho arbol', set:'columna helecho arbol', tint:['#2a7da0', .14]}}},
   nevado: {
-    sky:['#050819', '#0f1b47', '#25438e', '#7cc6ff'], sun:[850, 235, 40, '#d8f4ff'], haze:'#1b2c66', rim:'#7ceeff', dark:'#060918', night:1,
-    far:ramp('#0d1538', '#223678', '#74a8f0'), mid:ramp('#0a102b', '#192a62', '#4c7ad0'), near:ramp('#070c22', '#13204d', '#375eb0'),
-    leaf:ramp('#0b1a36', '#1c4678', '#7ceeff'), stone:ramp('#121a3c', '#2d4588', '#b8e8ff'), earth:ramp('#0c122d', '#1f3266', '#6da4e8'), wall:ramp('#172048', '#3a5296', '#c2e4ff'), roof:ramp('#1a2252', '#4b5db0', '#e6f6ff'), snow:1, mote:'#7ceeff', cold:1,
-    zones:{glaciar:{mark:'glaciar', back:'hielo apacheta', set:'hielo hielo apacheta', tint:['#00f0ff', .08]}, grieta:{mark:'arcohielo', back:'hielo columna', set:'hielo columna hielo', tint:['#a855f7', .14]}, cima:{mark:'huaca', back:'apacheta hielo', set:'estandarte apacheta hielo', tint:['#38bdf8', .14]}}},
+    sky:['#26488a', '#5a82c4', '#b8d4f4', '#ffe8e0'], sun:[850, 235, 38, '#fff9f2'], haze:'#d4dcf2', rim:'#ffffff', dark:'#1d2648',
+    far:ramp('#627ec0', '#9cb4e4', '#fff0ec'), mid:ramp('#42589c', '#7c94d4', '#ecf0fc'), near:ramp('#304282', '#6e84c8', '#f2f6ff'),
+    leaf:ramp('#243860', '#5278a8', '#dcf0ff'), stone:ramp('#323c68', '#7080ba', '#eef2ff'), earth:ramp('#2c325a', '#6876b4', '#e4ecff'), wall:ramp('#444c80', '#949cd0', '#f6f0fa'), roof:ramp('#3e4a88', '#a8bce8', '#ffffff'), snow:1, mote:'#ffffff', cold:1,
+    zones:{glaciar:{mark:'glaciar', back:'hielo apacheta', set:'hielo hielo apacheta', tint:['#ffe0e0', .06]}, grieta:{mark:'arcohielo', back:'hielo columna', set:'hielo columna hielo', tint:['#3a6ec8', .18]}, cima:{mark:'huaca', back:'apacheta hielo', set:'estandarte apacheta hielo', tint:['#8862b8', .14]}}},
   fiesta: {
-    sky:['#08061a', '#261052', '#8f1b68', '#ff6e48'], sun:[880, 175, 44, '#ffd166'], haze:'#3b1554', rim:'#ffd166', dark:'#090716', night:1,
-    far:ramp('#160d36', '#3d1c66', '#b83c78'), mid:ramp('#110a2a', '#2c1550', '#8c2e68'), near:ramp('#0b0820', '#20113d', '#642458'),
-    leaf:ramp('#0d1230', '#1f3660', '#4ad8c8'), stone:ramp('#171238', '#3e2968', '#f08cc0'), earth:ramp('#100c26', '#281a48', '#6e3a6c'), wall:ramp('#1e1542', '#4c2c6e', '#e888a8'), roof:ramp('#181036', '#4a205c', '#ff6278'), mote:'#ffd166',
-    zones:{faroles:{mark:'pueblo', back:'casa farol casa', set:'farol casa farol', tint:['#ff2a5f', .06]}, danza:{mark:'inti', back:'casa farol estandarte', set:'farol puesto estandarte', tint:['#a855f7', .12]}, tambo:{mark:'portada', back:'columna farol', set:'farol estandarte columna casa', tint:['#00f0ff', .14]}}},
+    sky:['#181844', '#4a286e', '#b84266', '#f79c56'], sun:[880, 175, 42, '#fff0c4'], haze:'#8a4268', rim:'#ffd178', dark:'#16122c', night:1,
+    far:ramp('#3c2e68', '#6a3e74', '#cc6474'), mid:ramp('#2a2054', '#503266', '#a4506a'), near:ramp('#1e1842', '#3e2a54', '#864a60'),
+    leaf:ramp('#1a1c3e', '#384666', '#b07862'), stone:ramp('#282048', '#664a6c', '#eba472'), earth:ramp('#261c34', '#583c52', '#ba7254'), wall:ramp('#3a284e', '#804c62', '#ec9864'), roof:ramp('#2d1c42', '#6e3650', '#d87252'), mote:'#ffd47a',
+    zones:{faroles:{mark:'pueblo', back:'casa farol casa', set:'farol casa farol', tint:['#ff9452', .05]}, danza:{mark:'inti', back:'casa farol estandarte', set:'farol puesto estandarte', tint:['#d84276', .10]}, tambo:{mark:'portada', back:'columna farol', set:'farol estandarte columna casa', tint:['#3c5ab8', .14]}}},
 };
-const CLOTH = ['#ff2a5f', '#ffd166', '#00f0ff', '#f4f4f6', '#a855f7'];
+const CLOTH = ['#d62839', '#f4a236', '#1b8a8f', '#fff3d6', '#7a2c5e'];
 
 /* ---------- Utilería. Origen: centro de la base. T = tema ya velado por la distancia ---------- */
 const PROPS = {
@@ -146,22 +146,12 @@ function skyLayer(T, r){
   const c = v => at(T.sky, v), [sx, sy, sr, sc] = T.sun;
   for (let y = 0; y < H; y += 4) rect(c(y / 520), 0, y, W, 5);
   for (let n = 0; n < 9; n++){ const y = n * 62, q = [-9, H]; for (let x = -9; x <= W + 60; x += 60) q.push(x, y + Math.sin(x / 170 + n * 2) * 8 + r() * 6); q.push(W + 9, H); g.fillStyle = c((n + .5) / 9); g.fill(pts(...q)); }
-  // Campo estelar ciber-nocturno
-  for (let k = 0; k < 140; k++){ const y = r() * r() * 380, s = 1 + r() * 2; glow(k % 4 === 0 ? T.rim : '#e8f4ff', r() * W, y, s * 2.4, .82); }
-  if (T.cold) for (let k = 0; k < 90; k++){ const u = k / 90; dab(['#00f0ff', '#a855f7', '#ff2a85'][k % 3], u * W, 105 + Math.sin(u * 7) * 42 + r() * 30, 150, 34, -1.45, .16); }
-  // Astro holográfico con cortes synthwave
-  glow(sc, sx, sy, sr * 2.8, .35);
-  ball(sc + '33', sx, sy, sr * 1.9);
-  g.save();
-  const disc = egg(sx, sy, sr);
-  g.clip(disc);
-  const sg = g.createLinearGradient(sx, sy - sr, sx, sy + sr);
-  sg.addColorStop(0, '#ffffff'); sg.addColorStop(.55, sc); sg.addColorStop(1, T.sky[2]);
-  rect(sg, sx - sr, sy - sr, sr * 2, sr * 2);
-  for (let k = 0; k < 5; k++){ const cy = sy + sr * (.1 + k * .18); rect(c(cy / 520), sx - sr - 4, cy, sr * 2 + 8, 2.2 + k * 1.3); }
-  g.restore();
-  for (let k = 0; k < 7; k++){
-    const x = r() * W, y = 70 + r() * 240, s = .6 + r() * .85; const b = [[-88, 4, 46, 9], [-40, -6, 44, 17], [14, -13, 50, 24], [66, -3, 46, 15], [112, 5, 40, 8]]; for (const [m, dy] of [[.35, 6], [.62, 0]]){ g.fillStyle = mix(c(y / 520), T.rim, m * .45); const p = new Path2D(); for (const [a, e, i, j] of b) p.addPath(egg(x + a * s, y + (e + dy) * s, i * s, j * s)); g.fill(p); }
+  if (T.night || T.cold) for (let k = 0; k < 120; k++){ const y = r() * r() * 360, s = 1 + r() * 2; glow('#fff4d4', r() * W, y, s * 2.4, .82); }
+  glow(sc, sx, sy, sr * 2.5, .45);
+  ball(sc + '44', sx, sy, sr * 1.65);
+  ball(sc, sx, sy, sr);
+  for (let k = 0; k < 8; k++){
+    const x = r() * W, y = 70 + r() * 230, s = .6 + r() * .85; const b = [[-88, 4, 46, 9], [-40, -6, 44, 17], [14, -13, 50, 24], [66, -3, 46, 15], [112, 5, 40, 8]]; for (const [m, dy] of [[.38, 6], [.75, 0]]){ g.fillStyle = mix(c(y / 520), T.night ? T.haze : '#ffffff', m); const p = new Path2D(); for (const [a, e, i, j] of b) p.addPath(egg(x + a * s, y + (e + dy) * s, i * s, j * s)); g.fill(p); }
   }
 }
 function peaks(T, R, r, n, h0, h1, snow){
@@ -193,8 +183,9 @@ function groundLayer(T, r){                                // y = 20 es la líne
   for (let x = 0; x < TW; x += 9) dab(T.earth[6 + (r() * 2 | 0)], x, 23 + r() * 3, 30, 8, (r() - .5) * .1, .85);
   if (T.cold) for (let x = 0; x < TW; x += 14) dab(r() < .7 ? '#d8f4ff' : T.earth[6], x, 22 + r() * 6, 44, 13, (r() - .5) * .12, .9);
   else for (let x = 6; x < TW - 6; x += T.snow ? 5 : 15){ const h = 6 + r() * (T.snow ? 14 : 9); blade(T.leaf[2 + (r() * 6 | 0)], x, 24, h, (r() - .3) * 11, 1.8); }
-  // Filo neón de lectura clara para el suelo jugable
-  line(T.rim, 2.6, 0, 20.5, TW, 20.5);
+  // Contorno de tinta + luz cálida superior para el suelo jugable
+  line(K, 3.2, 0, 20.5, TW, 20.5);
+  line(T.rim, 1.8, 0, 22.5, TW, 22.5);
 }
 const foreProps = {                                        // siluetas desenfocadas en primer plano
   terrazas:(T, r) => PROPS.agave[2](T, r), puente:(T, r) => PROPS.helecho[2](T, r), nevado:(T, r) => PROPS.apacheta[2](T, r), mercado:(T, r) => PROPS.vasijas[2](T, r), fiesta:(T, r) => PROPS.agave[2](T, r),

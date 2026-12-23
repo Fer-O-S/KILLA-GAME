@@ -212,8 +212,8 @@ function hud() {
     const fillW = Math.max(4, bw * pct);
     const barCol = low ? C.danger : C.primary;
     const gr = g.createLinearGradient(bx, by, bx + bw, by);
-    if (low) { gr.addColorStop(0, '#991138'); gr.addColorStop(1, C.dangerSoft); }
-    else { gr.addColorStop(0, '#0088AA'); gr.addColorStop(.65, C.primary); gr.addColorStop(1, '#E0FFFF'); }
+    if (low) { gr.addColorStop(0, '#991124'); gr.addColorStop(1, C.dangerSoft); }
+    else { gr.addColorStop(0, '#d97706'); gr.addColorStop(.65, C.primary); gr.addColorStop(1, '#fff3c4'); }
     g.save();
     g.shadowColor = barCol;
     g.shadowBlur = low ? 10 + Math.sin(S.t * 14) * 5 : 10;
@@ -444,57 +444,45 @@ const mapRun = { ...newRun(0), t: 0, v: 370 };
 function paintMap() {
   const T = {
     ...THEMES.terrazas,
-    sky: ['#070812', '#121330', '#2d154a', '#ff2a5f'],
-    sun: [825, 250, 74, '#ff2a5f'],
-    haze: '#1c1238',
-    rim: '#00f0ff',
-    dark: '#070812',
-    far: ramp('#0d0f24', '#1f1b4d', '#5d2b7a'),
-    mid: ramp('#090b1a', '#161b40', '#2b4f7a'),
-    near: ramp('#070814', '#111632', '#1c3a54'),
-    snow: 0,
-    night: 1,
+    sky: ['#3b2a66', '#b84a62', '#f28f52', '#ffe09c'],
+    sun: [825, 250, 68, '#fff4cf'],
+    haze: '#f5b884',
+    rim: '#ffe8a8',
+    dark: '#1f162a',
+    far: ramp('#7a4f78', '#c97c7e', '#ffd4a0'),
+    mid: ramp('#4a3264', '#945872', '#f0a27a'),
+    near: ramp('#2c2146', '#5a3a58', '#c87a62'),
+    snow: 1,
+    night: 0,
   }, r = rng(42);
   inkW = 0;
   mapBg = sprite(W, H, () => {
     const sk = sprite(W, H, () => skyLayer(T, r), 1);
-    const far = sprite(TW, H, () => peaks(T, T.far, r, 6, 260, 470, 0), 1);
+    const far = sprite(TW, H, () => peaks(T, T.far, r, 6, 260, 470, 1), 1);
     const mid = sprite(TW, H, () => peaks(T, T.mid, r, 8, 150, 270, 0), 1);
     put(sk, 0, 0); put(far, -520, 10); put(mid, -300, 62);
-    const M2 = { ...T, ...Object.fromEntries(['leaf', 'stone', 'earth', 'wall', 'roof'].map(k => [k, haze(T[k], '#1a1540', .35)])) };
+    const M2 = { ...T, ...Object.fromEntries(['leaf', 'stone', 'earth', 'wall', 'roof'].map(k => [k, haze(T[k], '#7a3f5e', .35)])) };
     const mini = (fn, D, x, y, s) => { g.save(); g.translate(x, y); g.scale(s, s); fn(D, r); g.restore(); };
     const isle = (x, y, w) => {
       const p = soft([x - w * 2.6, H + 60, x - w * 1.5, y + 84, x - w * .8, y + 12, x - w * .3, y - 8, x + w * .4, y - 9, x + w * .9, y + 6, x + w * 1.5, y + 80, x + w * 2.6, H + 60], r, 8);
-      mass(p, [x - w * 2.4, y - 10, w * 4.8, H - y], haze(T.near, '#2a1850', .12 + (482 - y) / 560), r, { s: 36, n: 340, ang: u => u < .5 ? -.5 : .5, rim: C.primary, rw: 2.2, lit: (u, v) => .7 - v * .9 + u * .25 });
+      mass(p, [x - w * 2.4, y - 10, w * 4.8, H - y], haze(T.near, '#c06072', .12 + (482 - y) / 560), r, { s: 36, n: 340, ang: u => u < .5 ? -.5 : .5, rim: T.rim, rw: 2.2, lit: (u, v) => .7 - v * .9 + u * .25 });
     };
     const road = new Path2D(`M-20 520Q60 480 ${TRAIL[0]}Q270 380 ${TRAIL[1]}Q490 440 ${TRAIL[2]}Q740 430 ${TRAIL[3]}Q930 300 ${TRAIL[4]}`);
     isle(1060, 262, 150); mini(MARKS.portada, M2, 1120, 262, .3);
-    isle(850, 372, 150); mini(MARKS.glaciar, { ...M2, haze: '#2d3a78' }, 885, 384, .2);
+    isle(850, 372, 150); mini(MARKS.glaciar, { ...M2, haze: '#d9b6d0' }, 885, 384, .2);
     isle(610, 462, 165); mini(MARKS.puenteviejo, M2, 660, 462, .36);
     isle(372, 426, 160); mini(MARKS.pueblo, M2, 420, 428, .3);
     isle(140, 482, 170); mini(MARKS.andenes, M2, 215, 474, .3);
-    // Circuito luminoso que conecta los sectores
-    g.save(); g.shadowColor = C.primary; g.shadowBlur = 18;
-    curve('rgba(0, 240, 255, 0.28)', 14, road);
-    curve(C.primary, 4, road);
-    g.setLineDash([12, 10]);
-    curve('#ffffff', 2, road);
-    g.restore();
+    curve('#171214', 12, road);
+    curve(C.primary, 4.5, road);
+    g.save(); g.setLineDash([12, 10]); curve('#fff9ee', 2, road); g.restore();
 
-    // Base oscura + retícula holográfica synthwave
     const f = x => 588 + Math.sin(x / 190) * 8, p = new Path2D();
     p.moveTo(-70, H + 70); for (let x = -70; x < W + 70; x += 12) p.lineTo(x, f(x)); p.lineTo(W + 70, H + 70);
-    mass(p, [-70, 575, W + 140, 170], ramp('#06070d', '#0f1224', '#1d2342'), r, { s: 38, ang: .04, rim: C.primary, rw: 3.5, lit: (u, v) => .8 - v });
-    g.save(); g.clip(p);
-    g.strokeStyle = 'rgba(0, 240, 255, 0.22)'; g.lineWidth = 1.2;
-    for (let y = 594; y < H + 10; y += 16) line('rgba(0, 240, 255, 0.16)', 1, 0, y, W, y);
-    for (let x = -200; x <= W + 200; x += 72) line('rgba(168, 85, 247, 0.18)', 1, x, 584, (x - W / 2) * 1.9 + W / 2, H + 10);
-    g.restore();
-    // Borde superior neón de la pista
+    mass(p, [-70, 575, W + 140, 170], ramp('#2b1e1a', '#6b4936', '#b8885a'), r, { s: 38, ang: .04, rim: T.rim, rw: 3.5, lit: (u, v) => .8 - v });
     const ridge = new Path2D(); for (let x = 0; x <= W; x += 16) ridge.lineTo(x, f(x));
-    curve(C.primary, 2.5, ridge);
-    // Velo oscuro en esquina superior izquierda para lectura nítida del título
-    const v = g.createLinearGradient(0, 0, 680, 340); v.addColorStop(0, 'rgba(7, 8, 15, 0.88)'); v.addColorStop(1, 'rgba(7, 8, 15, 0)'); rect(v, 0, 0, W, H);
+    curve('#171214', 4, ridge);
+    const v = g.createLinearGradient(0, 0, 680, 340); v.addColorStop(0, 'rgba(20, 14, 24, 0.84)'); v.addColorStop(1, 'rgba(20, 14, 24, 0)'); rect(v, 0, 0, W, H);
   }, 1.5);
   inkW = 2.6;
 }
