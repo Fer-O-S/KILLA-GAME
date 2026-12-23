@@ -82,8 +82,9 @@ func _rehacer() -> void:
 			p.modulate = Juego.color("tinte").lerp(Color.WHITE, 0.45)
 		"torito", "condor":
 			_bicho = Figura.new("bichos", Vector2(70, 75) if tipo == "torito" else Vector2(80, 260), 2.0 if tipo == "torito" else 1.6)
-			_bicho.material.set_shader_parameter("tinte", Color(0.55, 0.40, 0.52))
-			_bicho.material.set_shader_parameter("borde", Juego.BRASA.lightened(0.25))
+			_bicho.material.set_shader_parameter("tinte", Color.WHITE)
+			_bicho.material.set_shader_parameter("borde", Juego.color("borde"))
+			_bicho.material.set_shader_parameter("filo", 0.16)
 			_bicho.poner(tipo, 0)
 			add_child(_bicho)
 		"roca":
@@ -127,13 +128,16 @@ func _draw() -> void:
 		"tejido":
 			_postes()
 		"bloque":
-			_muro(Rect2(0, -base - alto, ancho, alto), 0.0)
-			_cima(0, ancho, -base - alto)
-			if alto > 40.0:
-				var x := 60.0
-				while x < ancho - 40.0:
-					_chacana(Vector2(x, -base - alto * 0.46), 13.0)
-					x += 170.0
+			if alto <= 90.0 and Juego.MUNDOS[Juego.nivel].suelo != "nieve":
+				_cajas_madera(ancho, alto)
+			else:
+				_muro(Rect2(0, -base - alto, ancho, alto), 0.0)
+				_cima(0, ancho, -base - alto)
+				if alto > 40.0:
+					var x := 60.0
+					while x < ancho - 40.0:
+						_chacana(Vector2(x, -base - alto * 0.46), 13.0)
+						x += 170.0
 		"pilar":
 			_muro(Rect2(8, -base - alto + 14, ancho - 16, 0.0 + 150.0 - (-base - alto + 14)), 0.55)
 			_muro(Rect2(0, -base - alto, ancho, 18), 0.0)
@@ -216,6 +220,29 @@ func _encender_roca() -> void:
 
 
 # ---------- arquitectura ----------
+
+func _cajas_madera(w: float, h: float) -> void:
+	var tinta := Color("171214")
+	var cw := clampf(w / maxf(1.0, roundf(w / 58.0)), 44.0, 72.0)
+	var x := 0.0
+	var y0 := -base - h
+	while x < w - 2.0:
+		var bw := minf(cw, w - x)
+		var top := PackedVector2Array([Vector2(x, y0), Vector2(x + 10.0, y0 - 7.0), Vector2(x + bw + 6.0, y0 - 7.0), Vector2(x + bw, y0)])
+		draw_colored_polygon(top, Color("d9a066"))
+		top.append(top[0])
+		draw_polyline(top, tinta, 2.4, true)
+		draw_rect(Rect2(x, y0, bw, h + 2.0), Color("9c6844"))
+		draw_rect(Rect2(x, y0 + h * 0.55, bw, h * 0.45 + 2.0), Color("754b30"))
+		draw_rect(Rect2(x, y0, bw, h + 2.0), tinta, false, 2.6)
+		draw_rect(Rect2(x + 6.0, y0 + 6.0, maxf(6.0, bw - 12.0), maxf(6.0, h - 12.0)), tinta, false, 2.0)
+		var lx := x + 16.0
+		while lx < x + bw - 10.0:
+			draw_line(Vector2(lx, y0 + 7.0), Vector2(lx, -base - 5.0), Color("52321e"), 1.6)
+			lx += 14.0
+		draw_line(Vector2(x + 3.0, y0 + 2.0), Vector2(x + bw - 3.0, y0 + 2.0), Color("f2cb92"), 2.4, true)
+		x += cw
+
 
 func _muro(r: Rect2, hunde: float) -> void:
 	var x := 0.0
@@ -335,10 +362,10 @@ func mover(sim: Sim, o: Dictionary) -> void:
 		var t := Time.get_ticks_msec() / 1000.0
 		if tipo == "torito":
 			_bicho.position = Vector2(dx + 31.0, -base)
-			_bicho.poner("torito", int(fposmod((sim.x - sim.x_de(o) * 2.2) / 300.0, 1.0) * 10.0))
+			_bicho.poner("torito", int(fposmod((sim.x - sim.x_de(o) * 2.2) / 300.0, 1.0) * float(_bicho.cuadros("torito"))))
 		else:
-			_bicho.position = Vector2(dx, -(base - 60.0) + sin(t * 6.0) * 3.0)
-			_bicho.poner("condor", int(t * 14.0))
+			_bicho.position = Vector2(dx, -(base - 60.0) + sin(t * 6.0) * 4.0)
+			_bicho.poner("condor", int(t * 7.0))
 		_aviso.position.x = dx + ancho / 2.0
 	elif _fuego:
 		var sube := sim.altura_roca(o)
