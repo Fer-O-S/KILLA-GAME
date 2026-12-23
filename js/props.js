@@ -1,7 +1,7 @@
 'use strict';
 /* Aspecto de cada tipo de obstáculo. Las medidas vienen del nivel; aquí solo se pinta.
    Código de lectura: cima clara = se pisa, halo magenta = daña, turquesa = impulsa, arbusto = frena. */
-const HOT = '#ff3f78', propArt = new Map();
+const HOT = typeof THEME !== 'undefined' ? THEME.colors.danger : '#FF2A5F', BOOST = typeof THEME !== 'undefined' ? THEME.colors.boost : '#00F5B8', propArt = new Map();
 const M = 46;                                              // margen de cada sprite para lo que sobresale
 
 function thorns(w, h, T, r, theme){                        // superficie peligrosa según el lugar
@@ -26,11 +26,12 @@ const PAINT = {                                            // origen: borde izqu
   roca(w, h, T, r){ g.translate(w / 2, -h / 2); const q = []; for (let k = 0; k < 9; k++){ const a = k / 9 * TAU, d = .92 + r() * .28; q.push(Math.cos(a) * w * .55 * d, Math.sin(a) * h * .56 * d); } mass(soft(q), [-w * .65, -h * .65, w * 1.3, h * 1.3], T.stone, r, {s:18, rim:T.rim}); line(HOT, 2.5, -8, -12, 2, -2, -4, 8, 6, 15); },
   bloque(w, h, T, r, th){
     stones(0, -h, w, h + (h < 40 ? 1 : 4), T, r, h < 40 ? 24 : 34);
-    for (let x = 0; x < w - 12; x += 15) dab(T.cold ? '#ffffff' : T.stone[7], x + 9, -h + 2.5, 28, 7, 0, .95);
+    for (let x = 0; x < w - 12; x += 15) dab(T.cold ? '#ffffff' : T.rim, x + 9, -h + 2.5, 28, 7, 0, .92);
+    line(T.rim, 3, 2, -h + 1, w - 2, -h + 1);
     if (h > 40 && !T.night && !T.cold) for (let k = 0; k < w / 46; k++){ const x = r() * (w - 16) + 8; for (let q = 0; q < 6; q++) blade(T.leaf[3 + (r() * 5 | 0)], x + q * 3, -h + 4, 7 + r() * 9, r() * 10 - 4, 1.8); }
-    if (h > 40) for (let x = 34; x < w - 30; x += 118){ g.globalAlpha = .55; chakana(T.dark, x + 9, -h / 2 + 2, 11); g.globalAlpha = 1; }
+    if (h > 40) for (let x = 34; x < w - 30; x += 118){ g.globalAlpha = .7; chakana(T.rim, x + 9, -h / 2 + 2, 11); g.globalAlpha = 1; }
   },
-  pilar(w, h, T, r){ stones(8, -h + 16, w - 16, h + 190, T, r, 34); stones(0, -h, w, 20, T, r, 26); for (let x = 0; x < w - 10; x += 14) dab(T.cold ? '#ffffff' : T.stone[7], x + 9, -h + 2.5, 26, 7, 0, .95); if (!T.cold) for (let k = 0; k < 4; k++) curve(T.leaf[2 + k], 3, `M${8 + r() * (w - 16)} ${-h + 12}q${r() * 10 - 5} 30 ${r() * 14 - 7} ${40 + r() * 50}`); const q = g.createLinearGradient(0, -h + 60, 0, 170); q.addColorStop(0, T.dark + '00'); q.addColorStop(1, T.dark); g.save(); g.globalCompositeOperation = 'source-atop'; rect(q, 0, -h + 60, w, h + 160); g.restore(); },
+  pilar(w, h, T, r){ stones(8, -h + 16, w - 16, h + 190, T, r, 34); stones(0, -h, w, 20, T, r, 26); for (let x = 0; x < w - 10; x += 14) dab(T.cold ? '#ffffff' : T.rim, x + 9, -h + 2.5, 26, 7, 0, .92); line(T.rim, 3, 2, -h + 1, w - 2, -h + 1); if (!T.cold) for (let k = 0; k < 4; k++) curve(T.leaf[2 + k], 3, `M${8 + r() * (w - 16)} ${-h + 12}q${r() * 10 - 5} 30 ${r() * 14 - 7} ${40 + r() * 50}`); const q = g.createLinearGradient(0, -h + 60, 0, 170); q.addColorStop(0, T.dark + '00'); q.addColorStop(1, T.dark); g.save(); g.globalCompositeOperation = 'source-atop'; rect(q, 0, -h + 60, w, h + 160); g.restore(); },
   techo(w, h, T, r){                                       // casa: el alero es la cima
     const back = {...T, wall:haze(T.wall, T.haze, .1)}, R = T.roof;
     mass(slab(22, -h + 26, w - 44, h - 22, r, 4), [22, -h + 26, w - 44, h - 22], back.wall, r, {s:28, ang:.04, lit:(u, v) => .1 + u * .4 + v * .25});
@@ -84,16 +85,16 @@ function obstacle(o, x, y, S, T){                          // x, y: borde izquie
     wingAt(6, -f * .75 + .35, .75); cel([pts(cx + 18, cy - 7, cx + 62, cy - 12, cx + 54, cy, cx + 64, cy + 9, cx + 16, cy + 9), egg(cx, cy, 33, 14, .05)], ['#4c4450', '#29222c'], 4); cel([egg(cx - 28, cy, 9, 12)], ['#f3ead8', '#b3a898'], 3); cel([egg(cx - 39, cy - 2, 11, 9)], ['#cf7a64', '#93483c'], 3); g.fillStyle = '#e8b43c'; g.fill(new Path2D(`M${cx - 45} ${cy - 7}Q${cx - 66} ${cy - 6} ${cx - 60} ${cy + 9}Q${cx - 54} ${cy + 3} ${cx - 43} ${cy + 4}z`)); curve(K, 2.2, `M${cx - 45} ${cy - 7}Q${cx - 66} ${cy - 6} ${cx - 60} ${cy + 9}Q${cx - 54} ${cy + 3} ${cx - 43} ${cy + 4}`); ball(K, cx - 41, cy - 4, 2); wingAt(-6, -f, 1); return;
   }
   if (o.k === 'tambor'){
-    const q = Math.max(0, 1 - (t - (o.hitT ?? -9)) * 3.4), d = Math.sin(q * 14) * q * 9; glow('#35d6cf', x + 32, y - 24, 86, .5 + Math.sin(t * 4) * .1, 46);
-    g.fillStyle = '#5e1c34'; g.fill(pts(x - 4, y - 24 + d, x + 6, y + 3, x + 58, y + 3, x + 68, y - 24 + d)); g.save(); g.clip(pts(x - 4, y - 24 + d, x + 6, y + 3, x + 58, y + 3, x + 68, y - 24 + d)); weave(x - 4, y - 17 + d, 74, 14, '#1f8f92', '#f6d678'); g.restore();
-    curve(K, 3, pts(x - 4, y - 24 + d, x + 6, y + 3, x + 58, y + 3, x + 68, y - 24 + d)); curve(K, 6, egg(x + 32, y - 26 + d, 39, 10)); ball('#c98a3c', x + 32, y - 26 + d, 39, 10); ball('#fbe9bd', x + 32, y - 27.5 + d, 34, 7.5); ball('#35bdb8', x + 32, y - 27.5 + d, 15, 3.4); return;
+    const q = Math.max(0, 1 - (t - (o.hitT ?? -9)) * 3.4), d = Math.sin(q * 14) * q * 9; glow(BOOST, x + 32, y - 24, 92, .62 + Math.sin(t * 4) * .12, 48);
+    g.fillStyle = '#141830'; g.fill(pts(x - 4, y - 24 + d, x + 6, y + 3, x + 58, y + 3, x + 68, y - 24 + d)); g.save(); g.clip(pts(x - 4, y - 24 + d, x + 6, y + 3, x + 58, y + 3, x + 68, y - 24 + d)); weave(x - 4, y - 17 + d, 74, 14, BOOST, '#a855f7'); g.restore();
+    curve(K, 3, pts(x - 4, y - 24 + d, x + 6, y + 3, x + 58, y + 3, x + 68, y - 24 + d)); curve(K, 6, egg(x + 32, y - 26 + d, 39, 10)); ball('#124a52', x + 32, y - 26 + d, 39, 10); ball('#b8fff0', x + 32, y - 27.5 + d, 34, 7.5); ball(BOOST, x + 32, y - 27.5 + d, 16, 3.6); return;
   }
   if (o.k === 'toldo'){
-    const top = y - o.y1, q = Math.max(0, 1 - (t - (o.hitT ?? -9)) * 3), d = 8 + Math.sin(q * 13) * q * 24, n = Math.max(4, Math.round(o.w / 30)); glow('#35d6cf', x + o.w / 2, top + 8, o.w * .7, .42, 52);
-    for (const p of [x + 5, x + o.w - 5]){ line(T.dark, 9, p, y, p, top); line(T.earth[5], 3.5, p + 2, y, p + 2, top); }
+    const top = y - o.y1, q = Math.max(0, 1 - (t - (o.hitT ?? -9)) * 3), d = 8 + Math.sin(q * 13) * q * 24, n = Math.max(4, Math.round(o.w / 30)); glow(BOOST, x + o.w / 2, top + 8, o.w * .75, .52, 54);
+    for (const p of [x + 5, x + o.w - 5]){ line(T.dark, 9, p, y, p, top); line(T.rim, 2.5, p + 2, y, p + 2, top); }
     const f = u => top + 4 * d * u * (1 - u);
-    for (let k = 0; k < n; k++){ const a = k / n, b = (k + 1) / n, xa = x + a * o.w, xb = x + b * o.w, c = k % 2 ? '#f7e7bd' : '#1f9a9a'; g.fillStyle = mix(c, T.dark, .3); g.fill(new Path2D(`M${xa} ${f(a)}L${xb} ${f(b)}V${f(b) + 24}Q${(xa + xb) / 2} ${f(b) + 38 + Math.sin(t * 4 + k) * 2} ${xa} ${f(a) + 24}z`)); g.fillStyle = c; g.fill(pts(xa, f(a), xb, f(b), xb, f(b) + 15, xa, f(a) + 15)); curve(K, 2.4, `M${xa} ${f(a)}V${f(a) + 24}Q${(xa + xb) / 2} ${f(b) + 38 + Math.sin(t * 4 + k) * 2} ${xb} ${f(b) + 24}V${f(b)}`); }
-    curve(K, 7, `M${x - 3} ${top}Q${x + o.w / 2} ${top + 2 * d} ${x + o.w + 3} ${top}`); curve('#fffbe2', 3.5, `M${x - 3} ${top}Q${x + o.w / 2} ${top + 2 * d} ${x + o.w + 3} ${top}`); return;
+    for (let k = 0; k < n; k++){ const a = k / n, b = (k + 1) / n, xa = x + a * o.w, xb = x + b * o.w, c = k % 2 ? '#1a203c' : '#00c8a8'; g.fillStyle = mix(c, T.dark, .3); g.fill(new Path2D(`M${xa} ${f(a)}L${xb} ${f(b)}V${f(b) + 24}Q${(xa + xb) / 2} ${f(b) + 38 + Math.sin(t * 4 + k) * 2} ${xa} ${f(a) + 24}z`)); g.fillStyle = c; g.fill(pts(xa, f(a), xb, f(b), xb, f(b) + 15, xa, f(a) + 15)); curve(K, 2.4, `M${xa} ${f(a)}V${f(a) + 24}Q${(xa + xb) / 2} ${f(b) + 38 + Math.sin(t * 4 + k) * 2} ${xb} ${f(b) + 24}V${f(b)}`); }
+    curve(K, 7, `M${x - 3} ${top}Q${x + o.w / 2} ${top + 2 * d} ${x + o.w + 3} ${top}`); curve('#b8fff0', 3.5, `M${x - 3} ${top}Q${x + o.w / 2} ${top + 2 * d} ${x + o.w + 3} ${top}`); return;
   }
   const s = artOf(o, S.L, T); if (o.act === 'hurt') glow(T.dark, x + o.w / 2, base + 1, o.w * .8, .5, 9); put(s, x - M, base - s.oy);
 }
@@ -103,5 +104,5 @@ function ground(S, w, cx, gy){                             // suelo con sus huec
   for (const o of pits){ cuts.push([a, o.x - cx]); a = o.x + o.w - cx; } cuts.push([a, W + 40]);
   if (!T.chasm) for (const o of pits){ const x = o.x - cx, q = g.createLinearGradient(0, gy, 0, H); q.addColorStop(0, mix(T.haze, T.dark, .55)); q.addColorStop(.7, T.dark); rect(q, x - 2, gy + 4, o.w + 4, H - gy); }
   for (const [x0, x1] of cuts){ if (x1 <= x0) continue; g.save(); g.beginPath(); g.rect(x0, gy - 20, x1 - x0, 220); g.clip(); tile(w.ground, cx, gy - 20); g.restore(); }
-  for (const o of pits){ const x = o.x - cx; if (T.chasm) for (const p of [x - 5, x + o.w + 5]){ line(T.dark, 13, p, gy + 60, p, gy - 48); line(T.earth[5], 5, p + 2, gy + 50, p + 2, gy - 48); dab(CLOTH[0], p, gy - 40, 20, 12); } else { g.save(); g.translate(x, gy); put(w.cliff, -3, 2); g.translate(o.w, 0); g.scale(-1, 1); put(w.cliff, -3, 2); g.restore(); } }
+  for (const o of pits){ const x = o.x - cx; if (T.chasm) for (const p of [x - 5, x + o.w + 5]){ line(T.dark, 13, p, gy + 60, p, gy - 48); line(T.rim, 3, p + 2, gy + 50, p + 2, gy - 48); glow(HOT, p, gy - 40, 26, .55); dab(HOT, p, gy - 40, 20, 12); } else { g.save(); g.translate(x, gy); put(w.cliff, -3, 2); g.translate(o.w, 0); g.scale(-1, 1); put(w.cliff, -3, 2); g.restore(); line(HOT, 3.5, x - 3, gy, x - 3, gy + 44); line(HOT, 3.5, x + o.w + 3, gy, x + o.w + 3, gy + 44); } }
 }

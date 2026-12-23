@@ -3,20 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>¡Corre, Killa!</title>
+<title>¡Corre, Killa! — Edición Neón</title>
 <link rel="stylesheet" href="css/killa.css">
 </head>
 <body>
 <div id="game">
   <canvas id="c" aria-label="Juego de carrera y plataformas: Killa huye de una alpaca gigante"></canvas>
-  <div id="touch">
-    <button data-k="d" style="left:2cqw">Bajar</button>
-    <button data-k="b" style="left:15cqw">Burla</button>
-    <button data-k="s" style="right:15cqw">Correr</button>
-    <button data-k="j" style="right:2cqw">Saltar</button>
+  <div id="fx-frame" aria-hidden="true"></div>
+  <div id="hud-actions" hidden>
+    <button id="btn-mute" class="icon-btn" type="button" title="Silenciar / Sonido (M)" aria-label="Alternar sonido">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.49 4.49 0 0 0 16.5 12z"/></svg>
+    </button>
+    <button id="btn-pause" class="icon-btn" type="button" title="Pausa (P / Esc)" aria-label="Pausar partida">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+    </button>
   </div>
-  <div id="panel"><h1 id="title"></h1><p id="msg"></p><div id="btns"></div></div>
+  <div id="touch">
+    <button data-k="d" class="touch-btn touch-slide" style="left:2cqw"><span>↓</span><small>Deslizar</small></button>
+    <button data-k="b" class="touch-btn touch-mock" style="left:14.5cqw"><span>#!</span><small>Burla</small></button>
+    <button data-k="s" class="touch-btn touch-sprint" style="right:14.5cqw"><span>»</span><small>Correr</small></button>
+    <button data-k="j" class="touch-btn touch-jump" style="right:2cqw"><span>↑</span><small>Saltar</small></button>
+  </div>
+  <div id="panel" hidden>
+    <div id="panel-box">
+      <div id="badge"></div>
+      <h1 id="title"></h1>
+      <div id="stars-row" hidden></div>
+      <div id="stats-row" hidden></div>
+      <p id="msg"></p>
+      <div id="keys-row" hidden></div>
+      <div id="btns"></div>
+    </div>
+  </div>
+  <div id="transition" aria-hidden="true"></div>
 </div>
+<script src="js/theme.js"></script>
 <script src="js/levels.js"></script>
 <script src="js/sim.js"></script>
 <script src="js/paint.js"></script>

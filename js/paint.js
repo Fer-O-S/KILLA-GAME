@@ -54,7 +54,7 @@ function slab(x, y, w, h, r, q = 5){
 }
 
 // Color plano, una sombra de borde duro y tinta. inkW = 0 en los fondos: solo lo jugable lleva contorno.
-const K = '#1b1214'; let inkW = 2.6;
+const K = typeof THEME !== 'undefined' ? THEME.colors.ink : '#080914'; let inkW = 2.6;
 function cel(ps, [c, sh], d = 4, w = inkW){                  // varias formas = una sola silueta
   if (w){ g.strokeStyle = K; g.lineWidth = w * 1.6; g.lineJoin = g.lineCap = 'round'; for (const p of ps) g.stroke(p); }
   g.fillStyle = sh; for (const p of ps) g.fill(p);
@@ -64,7 +64,9 @@ function mass(p, [x, y, w, h], R, r, o = {}){
   const d = o.d ?? clamp(Math.min(w, h) * .2, 1.5, 26), s = o.s || 24;
   g.save(); g.clip(p); rect(R[2], x - 6, y - 6, w + 12, h + 12); g.save(); g.translate(d, -d * .6); g.fillStyle = R[5]; g.fill(p); g.clip(p);
   for (let k = 0, n = Math.min(26, w * h / (s * s * 9) | 0); k < n; k++) dab(R[r() < .6 ? 4 : 6], x + r() * w, y + r() * h, s * (1.4 + r() * 1.6), s * (.16 + r() * .2), typeof o.ang === 'function' ? o.ang(r(), r()) : o.ang ?? -.2);
-  g.restore(); g.restore(); if (inkW && !o.flat) curve(K, Math.min(inkW, 1 + Math.min(w, h) * .05), p);
+  g.restore(); g.restore();
+  if (o.rim && !o.flat){ g.save(); g.globalAlpha = .55; curve(o.rim, o.rw || 1.8, p); g.restore(); }
+  if (inkW && !o.flat) curve(K, Math.min(inkW, 1 + Math.min(w, h) * .05), p);
 }
 // follaje: mata dentada en tres tonos
 function foliage(x, y, w, h, R, r, n = 60, s = 16){

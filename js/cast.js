@@ -34,7 +34,7 @@ function killaPose(S, u){
   if (stum > 0){ const w = Math.sin(S.t * 22) * .5; Object.assign(o, {lean:.25 + stum * .75, s0:1.9 + w, e0:.5, s1:1.5 - w, e1:.7, head:-.3}); }
   return o;
 }
-const SKIN = ['#a9704a', '#7b4c35'], WHITE = ['#fbf8f0', '#b7b3b6'], RED = ['#a8242a', '#6f1520'], HAIR = ['#3a2520', '#20130f'], SOLE = ['#27344e', '#161c2e'];
+const SKIN = ['#b97d56', '#7e4e39'], WHITE = ['#eef6ff', '#8ea6c8'], RED = ['#ff2a5f', '#9b1139'], HAIR = ['#1d1832', '#0b0918'], SOLE = ['#141b33', '#090d1c'];
 // cápsulas unidas en una sola silueta entintada
 function capsule(x1, y1, r1, x2, y2, r2){ const a = Math.atan2(y2 - y1, x2 - x1), p = new Path2D(); p.arc(x1, y1, r1, a + Math.PI / 2, a - Math.PI / 2); p.arc(x2, y2, r2, a - Math.PI / 2, a + Math.PI / 2); p.closePath(); return p; }
 function limb(ps, rs, c, w = 2.4, d = 2.6){ // la luz es la misma forma, más fina y corrida: evita recortar en cada cuadro
@@ -67,7 +67,7 @@ function killa(S, px, gy){
   if (!spin) for (const [n, l] of [['tail1', 40], ['tail2', -70]]) S['q' + n] = ribbon(S, n, px + bx, gy + by, wx, wy, 6, n === 'tail1' ? 7 : 5.500, dt, l).map(([x, y]) => [x - px, y - gy]); else S.tail1 = S.tail2 = null;
   const leg = n => {
     const j = chain(n ? 2 : -1, hy, THIGH, P['a' + n], P['b' + n]), [, , kx, ky, fx, fy] = j;
-    g.save(); g.translate(fx, fy); g.rotate(-P['f' + n]); cel([new Path2D('M-5.500 -5L-6.500 3Q4 4 14 3Q14.500 -1 8 -2.500L4 -6z')], SOLE, 2, 2.2); line('#d8cfa8', 1.7, -5.500, 2.700, 13, 2.700); g.restore();
+    g.save(); g.translate(fx, fy); g.rotate(-P['f' + n]); cel([new Path2D('M-5.500 -5L-6.500 3Q4 4 14 3Q14.500 -1 8 -2.500L4 -6z')], SOLE, 2, 2.2); line('#00f0ff', 2, -5.500, 2.700, 13, 2.700); g.restore();
     limb([kx, ky, fx, fy], [4, 3], SKIN, 2.2, 1.5); limb([j[0], j[1], kx, ky, lerp(kx, fx, .66), lerp(ky, fy, .66)], [9, 7, 6.6], WHITE, 2.4, 4);             // pantalón suelto
     const a = P['a' + n], b = P['b' + n]; if (b > .7) for (const o of [-2.500, 2]) line(K, 1.1, kx - Math.cos(a - b / 2) * 6 , ky + Math.sin(a - b / 2) * 6 + o, kx - Math.cos(a - b / 2) * 1, ky + Math.sin(a - b / 2) * 1 + o * 1.5);
   };
@@ -82,7 +82,7 @@ function killa(S, px, gy){
   cel([new Path2D(`M-6 -32Q1 -35 7 -31.500Q${12.500 + br} -23 10.500 -13L9.500 3L-9.500 3Q-10.500 -8 -11.500 -18Q-11 -28 -6 -32z`)], WHITE, 6, 2.5); curve(K, 1.1, 'M-9 -7Q-5 -10 -4 -15M8.500 -8Q4 -10 3 -14');
   g.restore(); leg(0);
   if (S.qtail1 && !spin){ drawRibbon(S.qtail2, 3, 4, RED); drawRibbon(S.qtail1, 3.4, 5, RED); }
-  g.save(); g.translate(0, hy); g.rotate(P.lean); cel([new Path2D('M-10.800 -7Q0 -4 10.800 -8L11 -.5Q0 3.500 -10.500 1z')], RED, 2, 2.4); curve(K, 1, 'M-9 -3.500Q0 -.8 9.800 -4.500'); line('#f0c654', 1.4, -9, -1.300, 9.500, -2.500);
+  g.save(); g.translate(0, hy); g.rotate(P.lean); cel([new Path2D('M-10.800 -7Q0 -4 10.800 -8L11 -.5Q0 3.500 -10.500 1z')], RED, 2, 2.4); curve(K, 1, 'M-9 -3.500Q0 -.8 9.800 -4.500'); line('#00f0ff', 1.8, -9, -1.300, 9.500, -2.500);
   limb([1, -30, 2.500, -37], [4.4, 4.2], SKIN, 2.2, 2);
   // cabeza: trenza suelta y, si Pompón está encima, mira atrás
   g.save(); g.translate(3, -43); g.rotate(P.head - P.lean * .55); g.scale(.9, .9); if (P.back > .5 && !S.over) g.scale(-1, 1);
@@ -94,14 +94,14 @@ function killa(S, px, gy){
 }
 const smooth = t => t * t * (3 - 2 * t);
 
-function insult(x, y, u){                                    // globo de groserías
+function insult(x, y, u){                                    // globo ciber de groserías
   const s = Math.min(1, u * 8), p = new Path2D('M-52 0Q-54 -24 0 -24Q54 -24 52 0Q52 14 38 18L46 36L22 21Q-52 26 -52 0z');
-  g.save(); g.translate(x, y); g.scale(s, s); curve(K, 7, p); g.fillStyle = '#fff3d2'; g.fill(p);
-  g.fillStyle = K; g.font = '900 27px Georgia,serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('#@!%&'.slice(0, 1 + u * 9 | 0), 0, -1); g.restore();
+  g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = '#0d0e15'; g.fill(p); curve('#00f0ff', 3.5, p);
+  g.fillStyle = '#ff2a5f'; g.font = '900 26px Bahnschrift,Segoe UI,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('#@!%&'.slice(0, 1 + u * 9 | 0), 0, -1); g.restore();
 }
 
 /* ---------- Pompón ---------- */
-const WOOL = ['#efe4d0', '#a99a8d'], WOOL2 = ['#b9aa9c', '#7f7269'], HIDE = ['#6d4a38', '#432c25'], DARK = ['#3a2a28', '#201616'];
+const WOOL = ['#d8d6f0', '#6d6796'], WOOL2 = ['#9b96c4', '#4a456e'], HIDE = ['#3e2e56', '#1f1630'], DARK = ['#1b152c', '#0b0816'];
 function woolly(a, s = 17, b = 6){                           // contorno de vellón: ondas sobre un polígono suave
   const q = [], n = a.length / 2, P = i => [a[mod(i, n) * 2], a[mod(i, n) * 2 + 1]]; for (let i = 0; i < n; i++) for (let t = 0; t < 1; t += .1){ const [p0, p1, p2, p3] = [P(i - 1), P(i), P(i + 1), P(i + 2)]; q.push([0, 1].map(k => p1[k] + .5 * t * (p2[k] - p0[k] + t * (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k] + t * (3 * (p1[k] - p2[k]) + p3[k] - p0[k]))))); }
   const v = [q[0]]; let d = 0; for (let i = 1; i < q.length; i++){ d += Math.hypot(q[i][0] - q[i - 1][0], q[i][1] - q[i - 1][1]); if (d > s * (.75 + jag(i) * .6)){ v.push(q[i]); d = 0; } }
@@ -113,10 +113,10 @@ const BEAST = {
   body:sprite(330, 200, () => { g.translate(180, 160);
     const p = woolly([-142, -66, -150, -104, -126, -136, -70, -142, -10, -138, 46, -146, 92, -134, 106, -96, 90, -56, 40, -38, -20, -34, -80, -38, -120, -44]); cel([p], WOOL, 15, 3.6);
     curls(p, Array.from({length:30}, (_, k) => [-128 + jag(k) * 215, -128 + jag(k + 40) * 80, 8 + jag(k + 9) * 5]), '#8d7d72');
-    const d = new Path2D('M-66 -147Q-20 -139 26 -149Q40 -112 34 -76Q-14 -66 -62 -74Q-74 -112 -66 -147z'); cel([d], RED, 9, 3); g.save(); g.clip(d); weave(-80, -126, 124, 15, '#f3dfae', '#1f6f78'); weave(-80, -94, 124, 12, '#e0a63a', '#5a1420'); line(K, 1.6, -80, -127, 50, -127); line(K, 1.6, -80, -110, 50, -110); line(K, 1.6, -80, -95, 50, -95); line(K, 1.6, -80, -81, 50, -81); g.restore(); curve(K, 3, d);
-    for (let k = 0; k < 10; k++){ const x = -58 + k * 10; line(K, 4.5, x, -73, x - 1, -61); line('#e0a63a', 2.2, x, -73, x - 1, -61); }
+    const d = new Path2D('M-66 -147Q-20 -139 26 -149Q40 -112 34 -76Q-14 -66 -62 -74Q-74 -112 -66 -147z'); cel([d], RED, 9, 3); g.save(); g.clip(d); weave(-80, -126, 124, 15, '#00f0ff', '#1b1440'); weave(-80, -94, 124, 12, '#ffd166', '#3d0e36'); line(K, 1.6, -80, -127, 50, -127); line(K, 1.6, -80, -110, 50, -110); line(K, 1.6, -80, -95, 50, -95); line(K, 1.6, -80, -81, 50, -81); g.restore(); curve(K, 3, d);
+    for (let k = 0; k < 10; k++){ const x = -58 + k * 10; line(K, 4.5, x, -73, x - 1, -61); line('#00f0ff', 2.2, x, -73, x - 1, -61); }
   }, 2.2),
-  neck:sprite(150, 190, () => { g.translate(70, 150); const p = woolly([16, -112, -6, -92, -16, -56, -34, -22, -40, 6, -14, 26, 22, 24, 42, -4, 44, -42, 52, -76, 46, -108], 15, 5); cel([p], WOOL, 12, 3.6); curls(p, Array.from({length:13}, (_, k) => [-18 + jag(k + 3) * 52, -96 + jag(k + 21) * 108, 7 + jag(k) * 4]), '#8d7d72'); for (const [w, c] of [[9, K], [5, '#a8242a']]) curve(c, w, 'M-24 -24Q8 0 44 -26'); for (let k = 0; k < 5; k++){ const x = -14 + k * 12; ball(K, x, -14 + (k % 4 ? 4 : 0), 5.500); ball(['#e0a63a', '#1f6f78'][k % 2], x, -14 + (k % 4 ? 4 : 0), 3.700); } }, 2.2),
+  neck:sprite(150, 190, () => { g.translate(70, 150); const p = woolly([16, -112, -6, -92, -16, -56, -34, -22, -40, 6, -14, 26, 22, 24, 42, -4, 44, -42, 52, -76, 46, -108], 15, 5); cel([p], WOOL, 12, 3.6); curls(p, Array.from({length:13}, (_, k) => [-18 + jag(k + 3) * 52, -96 + jag(k + 21) * 108, 7 + jag(k) * 4]), '#5b5684'); for (const [w, c] of [[9, K], [5, '#ff2a5f']]) curve(c, w, 'M-24 -24Q8 0 44 -26'); for (let k = 0; k < 5; k++){ const x = -14 + k * 12; ball(K, x, -14 + (k % 4 ? 4 : 0), 5.500); ball(['#00f0ff', '#ffd166'][k % 2], x, -14 + (k % 4 ? 4 : 0), 3.700); } }, 2.2),
 };
 BEAST.tail = sprite(75, 65, () => { g.translate(60, 35); cel([woolly([4, -12, -20, -20, -42, -6, -46, 14, -26, 12, 4, 12], 12, 4)], WOOL, 6, 3); }, 2.2);
 const heads = {};                                            // cabeza ya dibujada, según cuánto abre la boca
@@ -130,7 +130,7 @@ function beastHead(jaw, warn, t, hat){
   g.save(); g.translate(8, 9); g.rotate(jaw * .5); cel([new Path2D('M-8 -4L42 -3Q50 2 43 9Q24 15 2 10z')], HIDE, 3, 2.8); if (jaw > .05){ g.fillStyle = '#8c2f34'; g.fill(new Path2D('M4 -4L41 -4L36 3Q18 6 4 -4z')); } cel([new Path2D('M32 -10L43 -10L42 -1L33 -1z')], ['#f4ead0', '#c8b993'], 2, 1.8); line(K, 1.3, 37.500, -10, 37.500, -1); g.restore();
   const p = new Path2D('M-16 10Q-24 -12 -8 -23Q8 -31 24 -20Q38 -13 53 -10Q64 -6 62 4Q60 13 47 13L22 14Q0 20 -16 10z'); cel([p], HIDE, 6, 3.4); g.save(); g.clip(p); g.fillStyle = '#d9c4a4'; g.fill(new Path2D('M36 -20Q44 0 34 20L70 20L70 -20z')); g.fillStyle = '#a58f79'; g.fill(new Path2D('M36 7Q50 11 66 4L66 20L34 20z')); g.restore(); curve(K, 3.2, p);
   curve(K, 3, 'M51 -4Q56 -6 57 -1'); curve(K, 2.2, warn ? 'M40 10Q50 4 59 7' : 'M24 12Q42 15 58 6');
-  if (nap) curve(K, 3, 'M9 -8Q20 0 31 -8'); else { g.fillStyle = '#fdf6df'; g.fill(new Path2D('M10 -8Q17 -17 30 -9Q21 -2 10 -8z')); curve(K, 2, 'M10 -8Q17 -17 30 -9Q21 -2 10 -8z'); ball(K, 22, -8.500, 2.700, 3.300); curve(K, 5, 'M7 -16L31 -11'); } curve(K, 1.5, 'M12 -1Q20 2 27 -3');
+  if (nap) curve(K, 3, 'M9 -8Q20 0 31 -8'); else { g.fillStyle = '#ff2a5f'; g.fill(new Path2D('M10 -8Q17 -17 30 -9Q21 -2 10 -8z')); curve(K, 2, 'M10 -8Q17 -17 30 -9Q21 -2 10 -8z'); ball('#fff', 22, -8.500, 2.200, 2.800); curve(K, 5, 'M7 -16L31 -11'); } curve(K, 1.5, 'M12 -1Q20 2 27 -3');
   ear(-6, -.28 + Math.sin(t * 7 + 1) * .09, WOOL);
   cel([woolly([-20, 4, -24, -18, -10, -36, 6, -36, 19, -24, 12, -17, 2, -18, -6, -8, -10, 6], 11, 4)], WOOL, 5, 2.8);
   if (hat) cel([new Path2D('M38 12Q50 18 60 9L66 34L55 28L47 42L42 27z')], RED, 3, 2.4);        // se quedó con el pañuelo
@@ -151,19 +151,19 @@ function alpaca(S, ax, gy){
   g.translate(0, hy); g.rotate(pitch); put(BEAST.body, -180, -100);
   g.translate(74, -58); g.rotate(.16 - pitch * 1.6 + (still ? 0 : up * .06) + bite * .8 + (warn ? -.28 : 0) + nap * .3 + (S.sway || 0)); put(BEAST.neck, -70, -150);
   g.translate(30, -108); g.rotate(-.1 + pitch * .8 + bite * .25 + (warn ? .2 : 0) + nap * .25); put(headArt(warn ? 0 : Math.max(bite * (Math.sin(T * 22) * .5 + .5), still ? 0 : .45 + up * .25), nap > .5 ? 2 : warn, S.hat), -34, -74); if (S.mask){ g.save(); g.translate(26, -8); sunMask(); g.restore(); }
-  if (warn){ const q = Math.sin(T * 26) * 3; for (const a of [-1, -.5, 0]) line('#c22a30', 5, 74 + Math.cos(a) * 8, -4 + Math.sin(a) * 8, 74 + Math.cos(a) * (26 + q), -4 + Math.sin(a) * (26 + q)); }
+  if (warn){ const q = Math.sin(T * 26) * 3; for (const a of [-1, -.5, 0]) line('#ff2a5f', 5, 74 + Math.cos(a) * 8, -4 + Math.sin(a) * 8, 74 + Math.cos(a) * (26 + q), -4 + Math.sin(a) * (26 + q)); }
   g.restore();
 }
 
 /* ---------- Torito: carga hacia Killa con la cabeza baja ---------- */
-const BULL = ['#5a3328', '#331c18'], TROT = [[0, 13, 0], [.15, -2, 0], [.32, -15, 3], [.5, -14, 12], [.7, 6, 14], [.88, 18, 5]];
+const BULL = ['#2c2448', '#141026'], TROT = [[0, 13, 0], [.15, -2, 0], [.32, -15, 3], [.5, -14, 12], [.7, 6, 14], [.88, 18, 5]];
 function torito(x, y, u, t){                                  // x: centro
   g.save(); g.translate(x, y); g.scale(-1, 1); glow(K, 0, 1, 38, .5, 6); const bob = Math.sin(u * TAU) * 2.600, pitch = Math.sin((u + .15) * TAU) * .1;
   const leg = (lx, ph, back, far) => { const [tx, h] = curveKey(TROT, u + ph), Y = -20 - bob - lx * pitch, [a, b] = reach(tx, -Y - h - 2, 10.500, back ? -1 : 1), j = chain(lx, Y, 10.500, a, b); limb(j, [7, 4.2, 3], far ? DARK : BULL, 2.3, 2); g.fillStyle = K; g.fill(pts(j[4] - 4, j[5] - 1, j[4] - 4, j[5] + 3, j[4] + 5, j[5] + 3, j[4] + 4, j[5] - 1)); };
   leg(-19, .12, 1, 1); leg(14, .6, 0, 1); curve(K, 4, `M-27 ${-32 - bob}Q-40 ${-40 - Math.sin(t * 14) * 7} -44 ${-26 - Math.sin(t * 14 + 1) * 8}`);
   g.save(); g.translate(0, -26 - bob); g.rotate(-pitch); const p = new Path2D('M-28 -6Q-29 -14 -14 -13Q2 -20 16 -17Q27 -12 25 2Q18 13 2 10Q-14 12 -24 8Q-29 2 -28 -6z'); cel([p], BULL, 5, 2.8);
-  g.save(); g.clip(p); g.translate(-8, 0); weave(-6, -22, 13, 40, '#e0a63a', '#a8242a'); line(K, 1.6, -7, -22, -7, 20); line(K, 1.6, 8, -22, 8, 20); g.restore(); curve(K, 2.4, p);
-  g.translate(24, -5); g.rotate(.32 + Math.sin(u * TAU) * .1); cel([new Path2D('M-1 -10Q-1 -21 9 -22Q4 -16 6 -9z')], ['#f4ead0', '#c0ae8a'], 2, 2); cel([new Path2D('M-8 -8Q2 -13 9 -6L17 6Q17 13 9 12Q-4 10 -8 -8z')], BULL, 3, 2.6); g.fillStyle = '#c79d83'; g.fill(egg(13, 8, 4.500, 3.800, .8)); curve(K, 1.6, egg(13, 8, 4.500, 3.800, .8)); ball(K, 14.500, 7, 1.100); cel([new Path2D('M4 -9Q8 -22 19 -20Q12 -15 11 -6z')], ['#f4ead0', '#c0ae8a'], 2, 2); ball('#fff', 5.500, -2, 2.600, 2.200); ball(K, 6.300, -1.700, 1.300); line(K, 2.2, 2, -5.500, 9, -3.500); g.restore();
+  g.save(); g.clip(p); g.translate(-8, 0); weave(-6, -22, 13, 40, '#ff2a5f', '#00f0ff'); line(K, 1.6, -7, -22, -7, 20); line(K, 1.6, 8, -22, 8, 20); g.restore(); curve(K, 2.4, p);
+  g.translate(24, -5); g.rotate(.32 + Math.sin(u * TAU) * .1); cel([new Path2D('M-1 -10Q-1 -21 9 -22Q4 -16 6 -9z')], ['#ffd166', '#b8861e'], 2, 2); cel([new Path2D('M-8 -8Q2 -13 9 -6L17 6Q17 13 9 12Q-4 10 -8 -8z')], BULL, 3, 2.6); g.fillStyle = '#6f5a92'; g.fill(egg(13, 8, 4.500, 3.800, .8)); curve(K, 1.6, egg(13, 8, 4.500, 3.800, .8)); ball(K, 14.500, 7, 1.100); cel([new Path2D('M4 -9Q8 -22 19 -20Q12 -15 11 -6z')], ['#ffd166', '#b8861e'], 2, 2); ball('#ff2a5f', 5.500, -2, 2.900, 2.500); ball('#fff', 6.100, -2.000, 1.100); line(K, 2.2, 2, -5.500, 9, -3.500); g.restore();
   leg(-22, 0, 1, 0); leg(18, .5, 0, 0); for (let k = 0; k < 3; k++){ const q = mod(t * 2.2 + k / 3, 1); glow('#ffffff', 44 + q * 18, -12 - q * 6 + k * 3, 4 + q * 7, .7 * (1 - q)); }
   g.restore();
 }
