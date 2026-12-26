@@ -25,11 +25,31 @@ const PAINT = {                                            // origen: borde izqu
   espinas(w, h, T, r, th){ thorns(w, h, T, r, th); },
   roca(w, h, T, r){ g.translate(w / 2, -h / 2); const q = []; for (let k = 0; k < 9; k++){ const a = k / 9 * TAU, d = .92 + r() * .28; q.push(Math.cos(a) * w * .55 * d, Math.sin(a) * h * .56 * d); } mass(soft(q), [-w * .65, -h * .65, w * 1.3, h * 1.3], T.stone, r, {s:18, rim:T.rim}); line(HOT, 2.5, -8, -12, 2, -2, -4, 8, 6, 15); },
   bloque(w, h, T, r, th){
+    // Cajas de madera / mampostería dibujadas a tinta con perspectiva 2.5D estilo Extreme Pamplona
+    const isCrate = h <= 90 && th !== 'nevado';
+    if (isCrate){
+      const cw = Math.max(46, Math.min(72, w / Math.max(1, Math.round(w / 58))));
+      for (let x = 0; x < w - 2; x += cw){
+        const bw = Math.min(cw, w - x), dep = 12;
+        // Tapa superior en perspectiva (clara: pisable)
+        const top = pts(x, -h, x + dep, -h - 8, x + bw + dep * .5, -h - 8, x + bw, -h);
+        g.fillStyle = '#d9a066'; g.fill(top); curve(K, 2.4, top);
+        // Frente de caja de madera con listones y sombra cel
+        const face = pts(x, -h, x + bw, -h, x + bw, 2, x, 2);
+        g.fillStyle = '#9c6844'; g.fill(face);
+        g.fillStyle = '#754b30'; g.fillRect(x, -h + h * .55, bw, h * .45 + 2);
+        curve(K, 2.6, face);
+        // Marco interno y listones verticales
+        g.strokeStyle = K; g.lineWidth = 2; g.strokeRect(x + 6, -h + 6, Math.max(6, bw - 12), Math.max(6, h - 12));
+        for (let lx = x + 16; lx < x + bw - 10; lx += 14) line('#52321e', 1.6, lx, -h + 7, lx, -5);
+        line('#e8bc82', 2.2, x + 3, -h + 2, x + bw - 3, -h + 2);
+      }
+      return;
+    }
     stones(0, -h, w, h + (h < 40 ? 1 : 4), T, r, h < 40 ? 24 : 34);
     for (let x = 0; x < w - 12; x += 15) dab(T.cold ? '#ffffff' : T.rim, x + 9, -h + 2.5, 28, 7, 0, .92);
-    line(T.rim, 3, 2, -h + 1, w - 2, -h + 1);
-    if (h > 40 && !T.night && !T.cold) for (let k = 0; k < w / 46; k++){ const x = r() * (w - 16) + 8; for (let q = 0; q < 6; q++) blade(T.leaf[3 + (r() * 5 | 0)], x + q * 3, -h + 4, 7 + r() * 9, r() * 10 - 4, 1.8); }
-    if (h > 40) for (let x = 34; x < w - 30; x += 118){ g.globalAlpha = .7; chakana(T.rim, x + 9, -h / 2 + 2, 11); g.globalAlpha = 1; }
+    line(K, 3, 0, -h, w, -h); line(T.rim, 2.5, 2, -h + 2, w - 2, -h + 2);
+    if (h > 40) for (let x = 34; x < w - 30; x += 118){ g.globalAlpha = .55; chakana(T.dark, x + 9, -h / 2 + 2, 11); g.globalAlpha = 1; }
   },
   pilar(w, h, T, r){ stones(8, -h + 16, w - 16, h + 190, T, r, 34); stones(0, -h, w, 20, T, r, 26); for (let x = 0; x < w - 10; x += 14) dab(T.cold ? '#ffffff' : T.rim, x + 9, -h + 2.5, 26, 7, 0, .92); line(T.rim, 3, 2, -h + 1, w - 2, -h + 1); if (!T.cold) for (let k = 0; k < 4; k++) curve(T.leaf[2 + k], 3, `M${8 + r() * (w - 16)} ${-h + 12}q${r() * 10 - 5} 30 ${r() * 14 - 7} ${40 + r() * 50}`); const q = g.createLinearGradient(0, -h + 60, 0, 170); q.addColorStop(0, T.dark + '00'); q.addColorStop(1, T.dark); g.save(); g.globalCompositeOperation = 'source-atop'; rect(q, 0, -h + 60, w, h + 160); g.restore(); },
   techo(w, h, T, r){                                       // casa: el alero es la cima
@@ -81,7 +101,9 @@ function obstacle(o, x, y, S, T){                          // x, y: borde izquie
     const s = CLOTHS[o.id % 3], tear = o.smash ? .35 : 1; for (let k = 0; k < 24; k++) g.drawImage(s, k * 6, 0, 6, 360 * tear, x + k * 3, y - 238 + Math.sin(t * 5 + k * .4) * .8, 3.4, (176 + Math.sin(t * 5 + k * .45 + o.x) * 5) * tear); return;
   }
   if (o.k === 'condor'){
-    const cx = x + 42, cy = y - (o.y0 + o.y1) / 2 + Math.sin(t * 6) * 3, f = Math.sin(t * 9), wingAt = (dx, s, a) => { g.save(); g.translate(cx + dx, cy); g.rotate(.25); g.scale(1, s * .72); g.globalAlpha = a; g.drawImage(wing, -14, -84, 150, 90); g.restore(); };
+    const cx = x + 42, cy = y - (o.y0 + o.y1) / 2 + Math.sin(t * 6) * 4;
+    if (typeof condorSprite === 'function' && condorSprite(cx, cy, t)) return;
+    const f = Math.sin(t * 9), wingAt = (dx, s, a) => { g.save(); g.translate(cx + dx, cy); g.rotate(.25); g.scale(1, s * .72); g.globalAlpha = a; g.drawImage(wing, -14, -84, 150, 90); g.restore(); };
     wingAt(6, -f * .75 + .35, .75); cel([pts(cx + 18, cy - 7, cx + 62, cy - 12, cx + 54, cy, cx + 64, cy + 9, cx + 16, cy + 9), egg(cx, cy, 33, 14, .05)], ['#4c4450', '#29222c'], 4); cel([egg(cx - 28, cy, 9, 12)], ['#f3ead8', '#b3a898'], 3); cel([egg(cx - 39, cy - 2, 11, 9)], ['#cf7a64', '#93483c'], 3); g.fillStyle = '#e8b43c'; g.fill(new Path2D(`M${cx - 45} ${cy - 7}Q${cx - 66} ${cy - 6} ${cx - 60} ${cy + 9}Q${cx - 54} ${cy + 3} ${cx - 43} ${cy + 4}z`)); curve(K, 2.2, `M${cx - 45} ${cy - 7}Q${cx - 66} ${cy - 6} ${cx - 60} ${cy + 9}Q${cx - 54} ${cy + 3} ${cx - 43} ${cy + 4}`); ball(K, cx - 41, cy - 4, 2); wingAt(-6, -f, 1); return;
   }
   if (o.k === 'tambor'){

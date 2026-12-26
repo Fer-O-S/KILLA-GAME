@@ -209,15 +209,16 @@ func _armar_personajes() -> void:
 	var borde := Juego.color("borde")
 	_sombra_pompon = _sombra()
 	_sombra_killa = _sombra()
-	_aura = Juego.halo(TemaUI.SECONDARY, 260.0, 0.34)
+	_aura = Juego.halo(TemaUI.PRIMARY, 240.0, 0.16)
 	add_child(_aura)
 	pompon = Figura.new("pompon", PIE_POMPON, 1.6)
-	pompon.material.set_shader_parameter("tinte", tinte.lerp(Color("453678"), 0.58))
-	pompon.material.set_shader_parameter("borde", TemaUI.DANGER.lerp(borde, 0.35))
+	pompon.material.set_shader_parameter("tinte", Color.WHITE)
+	pompon.material.set_shader_parameter("borde", borde)
+	pompon.material.set_shader_parameter("filo", 0.18)
 	add_child(pompon)
-	_panza = Juego.halo(TemaUI.PRIMARY, 110.0, 0.52)
+	_panza = Juego.halo(TemaUI.PRIMARY, 100.0, 0.25)
 	add_child(_panza)
-	_ojo = Juego.halo(TemaUI.DANGER, 30.0, 1.0)
+	_ojo = Juego.halo(TemaUI.DANGER, 24.0, 0.85)
 	add_child(_ojo)
 	_ojos = load("res://arte/ojos.json").data
 	_baba = Juego.halo(Color.WHITE, 46.0, 1.0)
@@ -225,36 +226,23 @@ func _armar_personajes() -> void:
 	_baba.add_child(_bolita())
 	add_child(_baba)
 
-	_luz_killa = Juego.halo(TemaUI.PRIMARY, 165.0, 0.52)
+	_luz_killa = Juego.halo(TemaUI.PRIMARY, 145.0, 0.24)
 	add_child(_luz_killa)
 	_estela = Line2D.new()
-	_estela.width = 48.0
+	_estela.width = 42.0
 	_estela.material = Juego.suma()
 	var ancho := Curve.new()
 	ancho.add_point(Vector2(0, 0.0))
 	ancho.add_point(Vector2(1, 1.0))
 	_estela.width_curve = ancho
 	var g := Gradient.new()
-	g.colors = [Color(TemaUI.PRIMARY, 0.0), Color(TemaUI.PRIMARY_SOFT, 0.58)]
+	g.colors = [Color(TemaUI.PRIMARY, 0.0), Color(TemaUI.PRIMARY_SOFT, 0.42)]
 	_estela.gradient = g
 	add_child(_estela)
-	for q in [[9.0, TemaUI.DANGER, 40.0], [7.0, TemaUI.PRIMARY, -70.0]]:
-		var l := Line2D.new()
-		l.width = q[0]
-		l.default_color = Color(q[1])
-		l.joint_mode = Line2D.LINE_JOINT_ROUND
-		l.end_cap_mode = Line2D.LINE_CAP_ROUND
-		l.antialiased = true
-		var punta := Curve.new()
-		punta.add_point(Vector2(0, 0.55))
-		punta.add_point(Vector2(0.6, 1.0))
-		punta.add_point(Vector2(1, 0.5))
-		l.width_curve = punta
-		add_child(l)
-		_cintas.append([l, PackedVector2Array(), 9.0, q[2]])
 	killa = Figura.new("killa", Vector2(115, 165), 2.0)
-	killa.material.set_shader_parameter("tinte", tinte.lerp(Color.WHITE, 0.65))
-	killa.material.set_shader_parameter("borde", TemaUI.PRIMARY)
+	killa.material.set_shader_parameter("tinte", Color.WHITE)
+	killa.material.set_shader_parameter("borde", borde)
+	killa.material.set_shader_parameter("filo", 0.16)
 	add_child(killa)
 	globo.draw.connect(_pintar_globo)
 	globo.z_index = 25
@@ -503,7 +491,7 @@ func _ver_killa(d: float) -> void:
 	var pos := Vector2(sim.x - sim.arrastre, -sim.y + sim.dy)
 	var gira := false
 	var giro := 0.0
-	var cuadro := int(floorf(pos.x / PISADA * 20.0))
+	var cuadro := int(floorf(pos.x / PISADA * float(killa.cuadros("corre"))))
 	if modo == Modo.ENTRADA:
 		pos = entrada.k_pos
 		anim = entrada.k_anim
@@ -512,38 +500,41 @@ func _ver_killa(d: float) -> void:
 		if entrada.k_ritmo < 0.0:                      # avance fijo dentro de la animación
 			cuadro = mini(int(-entrada.k_ritmo * killa.cuadros(anim)), killa.cuadros(anim) - 1)
 		elif entrada.k_ritmo > 0.0:
-			cuadro = int(_t * entrada.k_ritmo)
+			cuadro = int(_t * minf(entrada.k_ritmo, 8.0))
 		else:
-			cuadro = int(floorf(pos.x / PISADA * 20.0))
+			cuadro = int(floorf(pos.x / PISADA * float(killa.cuadros(anim))))
 	elif modo == Modo.FIN and sim.fin == "gana":
 		pos.x += minf(_fin_t * sim.v_base, 330.0)
 		if _fin_t * sim.v_base > 330.0:
 			anim = "celebra"
-			cuadro = int(_t * 26.0)
+			cuadro = int(_t * 6.0)
 			gira = true
 		else:
-			cuadro = int(pos.x / PISADA * 20.0)
+			cuadro = int(pos.x / PISADA * float(killa.cuadros("corre")))
 	elif modo == Modo.FIN:
 		anim = "atrapada"
-		cuadro = mini(7, int(_fin_t * 25.0))
+		cuadro = mini(killa.cuadros(anim) - 1, int(_fin_t * 8.0))
 	elif sim.tropiezo > 0.0:
 		anim = "tropieza"
-		cuadro = clampi(int((0.6 - sim.tropiezo) / 0.043), 0, 13)
+		cuadro = clampi(int((0.6 - sim.tropiezo) / 0.3 * killa.cuadros(anim)), 0, killa.cuadros(anim) - 1)
 	elif sim.barrida > 0.0:
 		anim = "barre"
-		cuadro = clampi(int((Sim.BARRIDA - sim.barrida) / 0.03), 0, 7)
+		cuadro = clampi(int((Sim.BARRIDA - sim.barrida) / Sim.BARRIDA * killa.cuadros(anim)), 0, killa.cuadros(anim) - 1)
 	elif sim.aire and sim.rebota:
 		anim = "gira"
-		cuadro = clampi(int(remap(sim.vy, 1150.0, -850.0, 0.0, 19.0)), 0, 19)
+		cuadro = clampi(int(remap(sim.vy, 1150.0, -850.0, 0.0, float(killa.cuadros(anim) - 1))), 0, killa.cuadros(anim) - 1)
 	elif sim.aire:
 		anim = "salta"
-		cuadro = clampi(int(remap(sim.vy, Sim.SALTO, -Sim.SALTO, 0.0, 13.0)), 0, 13)
+		cuadro = clampi(int(remap(sim.vy, Sim.SALTO, -Sim.SALTO, 0.0, float(killa.cuadros(anim) - 1))), 0, killa.cuadros(anim) - 1)
 	elif sim.sena > 0.0:
 		anim = "sena"
+		cuadro = 0
 	elif sim.enredada:
 		anim = "enreda"
+		cuadro = int(floorf(pos.x / PISADA * float(killa.cuadros(anim))))
 	elif sim.corre:
 		anim = "veloz"
+		cuadro = int(floorf(pos.x / PISADA * float(killa.cuadros(anim)) * 1.15))
 	killa.poner(anim, cuadro)
 	_talla = _talla.lerp(Vector2.ONE, 1.0 - exp(-d * 13.0))
 	killa.scale = Vector2(-0.5 if gira else 0.5, 0.5) * _talla
@@ -623,24 +614,24 @@ func _ver_pompon(d: float) -> void:
 	var pos := Vector2(sim.x - sim.arrastre - sim.ventaja, 0)
 	var furiosa: bool = sim.sena > 0.0 or sim.t < _furia_hasta or not sim.escupe.is_empty() and sim.escupe.espera > 0.0
 	var anim := "furia" if furiosa else "corre"
-	var cuadro := int(floorf(fposmod(pos.x / GALOPE, 1.0) * 16.0))
+	var cuadro := int(floorf(fposmod(pos.x / GALOPE, 1.0) * float(pompon.cuadros(anim))))
 	var salto := 0.0
 	pompon.visible = true
 	if modo == Modo.ENTRADA:
 		pos = entrada.p_pos
 		anim = entrada.p_anim
-		cuadro = int(floorf(fposmod(pos.x / GALOPE, 1.0) * 16.0)) if anim == "corre" else 0
+		cuadro = int(floorf(fposmod(pos.x / GALOPE, 1.0) * float(pompon.cuadros(anim)))) if anim == "corre" else 0
 		pompon.visible = not entrada.p_oculta
 	elif modo == Modo.FIN and sim.fin == "pierde":
 		pos.x += minf(_fin_t * 260.0, 20.0)
 		anim = "muerde"
-		cuadro = int(_t * 14.0)
+		cuadro = int(_t * 6.0)
 	elif modo == Modo.FIN:
 		var frena := minf(_fin_t, 0.6)
 		pos.x += sim.v_base * (frena - frena * frena / 1.2)
 		if _fin_t > 0.6:
 			anim = "mira"
-		cuadro = int(floorf(fposmod(pos.x / GALOPE, 1.0) * 16.0))
+		cuadro = int(floorf(fposmod(pos.x / GALOPE, 1.0) * float(pompon.cuadros(anim))))
 	else:
 		var piso := 0.0
 		for o in sim.obs:

@@ -1,30 +1,30 @@
 class_name TemaUI
 extends RefCounted
-## Sistema de diseño centralizado Cyberpunk Neón Oscuro (Neo-Andino) para Godot 4.
+## Sistema de diseño centralizado: Ilustración Cómic Cálida (estilo Extreme Pamplona) + HUD Moderno.
 
-const BG := Color("0d0e15")
-const BG_DEEP := Color("07080f")
-const SURFACE := Color(0.06, 0.075, 0.135, 0.86)
-const SURFACE_STRONG := Color(0.05, 0.058, 0.11, 0.94)
-const SURFACE_GLASS := Color(0.08, 0.095, 0.18, 0.78)
-const PRIMARY := Color("00f0ff")
-const PRIMARY_SOFT := Color("8af7ff")
-const PRIMARY_DIM := Color("104d66")
-const SECONDARY := Color("a855f7")
-const SECONDARY_SOFT := Color("d8b4fe")
-const DANGER := Color("ff2a5f")
-const DANGER_SOFT := Color("ff7ea0")
-const BOOST := Color("00f5b8")
+const BG := Color("18141e")
+const BG_DEEP := Color("100d15")
+const SURFACE := Color(0.086, 0.071, 0.11, 0.88)
+const SURFACE_STRONG := Color(0.071, 0.059, 0.094, 0.95)
+const SURFACE_GLASS := Color(0.11, 0.086, 0.133, 0.80)
+const PRIMARY := Color("ffb830")
+const PRIMARY_SOFT := Color("ffe08a")
+const PRIMARY_DIM := Color("6b4e1e")
+const SECONDARY := Color("f97316")
+const SECONDARY_SOFT := Color("fdba74")
+const DANGER := Color("e63946")
+const DANGER_SOFT := Color("ff8590")
+const BOOST := Color("00c896")
 const GOLD := Color("ffd166")
-const TEXT := Color("f4f4f6")
-const TEXT_MUTED := Color("9ba3b8")
+const TEXT := Color("fff9ee")
+const TEXT_MUTED := Color("cfc4b4")
 
 const SECTORES: Array[String] = [
-	"SECTOR 01 · NEÓN ANDINO",
-	"SECTOR 02 · BAZAR SYNTH",
-	"SECTOR 03 · ABISMO BIO-CIAN",
-	"SECTOR 04 · CUMBRE CRIO",
-	"SECTOR 05 · ALBA RETROWAVE",
+	"ETAPA 01 · TERRAZAS DEL SOL",
+	"ETAPA 02 · PLAZA DEL MERCADO",
+	"ETAPA 03 · PUENTE ESMERALDA",
+	"ETAPA 04 · CUMBRE NEVADA",
+	"ETAPA 05 · GRAN FIESTA",
 ]
 
 

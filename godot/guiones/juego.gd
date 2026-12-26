@@ -4,40 +4,40 @@ extends RefCounted
 
 const ARCHIVO := "user://killa.cfg"
 
-## cielo: de arriba al horizonte. borde: filo neón sobre siluetas. hitos: una gran silueta por tercio del nivel.
+## cielo: de arriba al horizonte. borde: luz cálida sobre los filos. hitos: una gran silueta por tercio del nivel.
 const MUNDOS: Array[Dictionary] = [
 	{
 		"nombre": "Los andenes", "frase": "Pompón duerme con la luna en la panza. Killa ya le quitó un pedazo.",
-		"cielo": ["060814", "0e1635", "172b5c", "00a8c8"], "niebla": "123a64", "oscuro": "070812", "borde": "00f0ff", "luz": "8af7ff",
-		"piedra": "36588c", "hoja": "1de8c2", "tinte": "7cc8ff", "suelo": "pasto", "clima": "luciernagas",
+		"cielo": ["2c6a98", "6bb4c8", "f2daa4", "f7ba7e"], "niebla": "e2c692", "oscuro": "20282c", "borde": "fff0bd", "luz": "fff6d6",
+		"piedra": "98846c", "hoja": "4f8e48", "tinte": "ffffff", "suelo": "pasto", "clima": "luciernagas",
 		"hitos": ["andenes", "huaca", "portada"], "medio": ["arbol_0", "casa_0", "muralla_0", "arbol_1"], "cerca": ["arbol_1", "agave_0", "muralla_1", "casa_1", "agave_1"],
-		"frente": ["agave", "helecho", "arbol"], "luna": Vector2(0.74, 0.25), "radio": 0.135,
+		"frente": ["agave", "helecho", "arbol"], "luna": Vector2(0.74, 0.25), "radio": 0.135, "estrellas": 0.15,
 	},
 	{
 		"nombre": "Mercado dormido", "frase": "Todos sueñan. Que no los despierte el derrumbe.",
-		"cielo": ["090516", "210d3d", "6b1866", "ff2a78"], "niebla": "7e1f6e", "oscuro": "0b0616", "borde": "ff62b0", "luz": "ffa6d4",
-		"piedra": "6a3a82", "hoja": "28d6b8", "tinte": "d98cf5", "suelo": "losa", "clima": "pavesas",
+		"cielo": ["5c8ab8", "c4d2d6", "fce0a8", "f4a66a"], "niebla": "eab882", "oscuro": "321e24", "borde": "fff2c0", "luz": "fff5d8",
+		"piedra": "ae7e64", "hoja": "6c8646", "tinte": "ffffff", "suelo": "losa", "clima": "pavesas",
 		"hitos": ["pueblo", "cupula", "huaca"], "medio": ["casa_0", "farol_0", "casa_1", "puesto_0"], "cerca": ["casa_1", "farol_0", "puesto_0", "vasijas_0", "estandarte_0", "farol_0"],
-		"frente": ["estandarte", "columna", "agave"], "luna": Vector2(0.70, 0.23), "radio": 0.12,
+		"frente": ["estandarte", "columna", "agave"], "luna": Vector2(0.70, 0.23), "radio": 0.12, "estrellas": 0.10,
 	},
 	{
 		"nombre": "Puente de niebla", "frase": "Abajo no hay suelo. Solo un río que nadie ha visto.",
-		"cielo": ["040c14", "07222c", "0e4d54", "00e6b8"], "niebla": "12686c", "oscuro": "040a10", "borde": "00f5b8", "luz": "9dffe6",
-		"piedra": "2c6876", "hoja": "2ef5b8", "tinte": "78f2dc", "suelo": "pasto", "clima": "luciernagas",
+		"cielo": ["1a5c70", "48968e", "a2d6b0", "f0f4c8"], "niebla": "b4d8b4", "oscuro": "122c2e", "borde": "eaffc6", "luz": "f4ffe0",
+		"piedra": "5c7c70", "hoja": "388c56", "tinte": "ffffff", "suelo": "pasto", "clima": "luciernagas",
 		"hitos": ["penon", "puenteviejo", "cascada"], "medio": ["helecho_0", "arbol_0", "columna_0", "arbol_1"], "cerca": ["helecho_1", "columna_1", "arbol_0", "helecho_0", "arbol_1"],
-		"frente": ["helecho", "arbol", "columna"], "luna": Vector2(0.66, 0.26), "radio": 0.15,
+		"frente": ["helecho", "arbol", "columna"], "luna": Vector2(0.66, 0.26), "radio": 0.15, "estrellas": 0.15,
 	},
 	{
 		"nombre": "Nevado", "frase": "Donde la noche tiene colores y Pompón rueda cuesta abajo.",
-		"cielo": ["050819", "0f1b47", "25438e", "7cc6ff"], "niebla": "345cb8", "oscuro": "060918", "borde": "7ceeff", "luz": "d8f4ff",
-		"piedra": "547cd6", "hoja": "6ce8ff", "tinte": "9cc8ff", "suelo": "nieve", "clima": "nieve", "aurora": 1.0,
+		"cielo": ["224486", "567ec0", "b4d2f4", "ffe8de"], "niebla": "ccd8f0", "oscuro": "1c2648", "borde": "ffffff", "luz": "fff9f2",
+		"piedra": "7486be", "hoja": "648cb8", "tinte": "ffffff", "suelo": "nieve", "clima": "nieve", "aurora": 0.45, "estrellas": 0.35,
 		"hitos": ["glaciar", "arcohielo", "huaca"], "medio": ["hielo_0", "apacheta_0", "hielo_1", "columna_0"], "cerca": ["hielo_1", "apacheta_1", "estandarte_0", "hielo_0"],
 		"frente": ["hielo", "estandarte", "hielo"], "luna": Vector2(0.76, 0.22), "radio": 0.105,
 	},
 	{
 		"nombre": "El alba", "frase": "Hay que devolver la luna antes de que salga el sol.",
-		"cielo": ["08061a", "261052", "8f1b68", "ff6e48"], "niebla": "88286e", "oscuro": "090716", "borde": "ffd166", "luz": "ffe8a3",
-		"piedra": "74428c", "hoja": "4ad8c8", "tinte": "f2a6d4", "suelo": "losa", "clima": "petalos", "alba": 1.0, "estrellas": 0.65,
+		"cielo": ["1c1848", "5a2c74", "c84a68", "f7a05a"], "niebla": "c8686c", "oscuro": "1a122e", "borde": "ffd478", "luz": "fff0c4",
+		"piedra": "825672", "hoja": "5a766e", "tinte": "fff5e8", "suelo": "losa", "clima": "petalos", "alba": 1.0, "estrellas": 0.55,
 		"hitos": ["pueblo", "inti", "portada"], "medio": ["casa_1", "farol_0", "estandarte_0", "columna_1"], "cerca": ["farol_0", "estandarte_0", "casa_0", "puesto_0", "columna_0", "farol_0"],
 		"frente": ["estandarte", "agave", "columna"], "luna": Vector2(0.56, 0.21), "radio": 0.115,
 	},
